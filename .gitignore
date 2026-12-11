@@ -42,6 +42,5 @@ htmlcov/
 # Trained model weights (large binary; ship separately or via LFS)
 # models/pet_health.onnx   <- uncomment this line if you do NOT want to ship the model
 
-# Test / demo images generated during development
+# Temporary scratch folders (not part of the project)
 pawlife_test_images/
-sample.jpeg
