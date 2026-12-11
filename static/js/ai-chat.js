@@ -1,0 +1,148 @@
+(function () {
+  'use strict';
+  const csrf = document.querySelector('meta[name="csrf-token"]').content;
+  const chat = document.getElementById('chat');
+  const log = document.getElementById('log');
+  const input = document.getElementById('msg');
+  const sendBtn = document.getElementById('send');
+  const counter = document.getElementById('counter');
+  const emergency = document.getElementById('emergency');
+  const suggestions = document.getElementById('suggestions');
+  const maxChars = parseInt(chat.dataset.max, 10) || 1000;
+  let conversationId = chat.dataset.conversationId ? parseInt(chat.dataset.conversationId, 10) : null;
+  let busy = false;
+
+  // Pre-select pet from ?pet= query param (set by dashboard "Ask AI" links).
+  (function () {
+    var petId = chat.dataset.pet;
+    if (petId) {
+      var sel = document.getElementById('pet');
+      if (sel) { sel.value = petId; }
+    }
+  })();
+
+  // Model output is untrusted: build DOM with textContent only, never innerHTML.
+  function renderText(el, text) {
+    text.split(/\n{2,}/).forEach(function (block) {
+      const lines = block.split('\n').filter(Boolean);
+      if (!lines.length) return;
+      if (lines.every(function (l) { return /^\s*[-*•]\s+/.test(l); })) {
+        const ul = document.createElement('ul');
+        lines.forEach(function (l) {
+          const li = document.createElement('li');
+          li.textContent = l.replace(/^\s*[-*•]\s+/, '');
+          ul.appendChild(li);
+        });
+        el.appendChild(ul);
+      } else {
+        const p = document.createElement('p');
+        lines.forEach(function (l, i) {
+          if (i) p.appendChild(document.createElement('br'));
+          p.appendChild(document.createTextNode(l));
+        });
+        el.appendChild(p);
+      }
+    });
+  }
+
+  function addMessage(role, text, opts) {
+    opts = opts || {};
+    const el = document.createElement('div');
+    el.className = 'msg ' + role + (opts.emergency ? ' emergency' : '');
+    renderText(el, text);
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+    return el;
+  }
+
+  function showError(text, retryText) {
+    const el = document.createElement('div');
+    el.className = 'msg error';
+    el.setAttribute('role', 'alert');
+    renderText(el, text);
+    if (retryText) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'retry'; b.textContent = 'Try again';
+      b.addEventListener('click', function () { el.remove(); send(retryText, true); });
+      el.appendChild(b);
+    }
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function setBusy(v) { busy = v; sendBtn.disabled = v; log.setAttribute('aria-busy', String(v)); }
+
+  async function send(text, isRetry) {
+    if (busy) return;
+    text = text.trim();
+    if (!text) return;
+    if (!isRetry) addMessage('user', text);
+    suggestions.hidden = true;
+    input.value = ''; updateCounter();
+    setBusy(true);
+    const typing = document.createElement('div');
+    typing.className = 'msg assistant typing';
+    typing.setAttribute('aria-label', 'Assistant is typing');
+    typing.innerHTML = '<span></span><span></span><span></span>'; // static markup, no user data
+    log.appendChild(typing); log.scrollTop = log.scrollHeight;
+    try {
+      const pet = document.getElementById('pet').value;
+      const res = await fetch('/api/ai/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf },
+        body: JSON.stringify({ message: text, pet_id: pet ? parseInt(pet, 10) : null, conversation_id: conversationId })
+      });
+      const data = await res.json().catch(function () { return {}; });
+      typing.remove();
+      if (!res.ok) { showError(data.error || 'Something went wrong. Please try again.', res.status >= 500 || res.status === 429 ? text : null); return; }
+      conversationId = data.conversation_id;
+      const isEmergency = data.urgency === 'emergency';
+      emergency.hidden = !isEmergency;
+      const el = addMessage('assistant', data.reply, { emergency: isEmergency });
+      const meta = document.createElement('span');
+      meta.className = 'meta'; meta.textContent = data.disclaimer;
+      el.appendChild(meta);
+    } catch (e) {
+      typing.remove();
+      showError('Could not reach PawLife. Check your internet connection. If your pet needs urgent care, contact a vet directly.', text);
+    } finally { setBusy(false); input.focus(); }
+  }
+
+  function updateCounter() {
+    const left = maxChars - input.value.length;
+    counter.textContent = left < 200 ? left + ' characters left' : '';
+  }
+
+  async function clearConversation() {
+    if (conversationId) {
+      const res = await fetch('/api/ai/history/chat-' + conversationId, { method: 'DELETE', headers: { 'X-CSRF-Token': csrf } });
+      if (!res.ok && res.status !== 404) { showError('Could not clear the conversation. Try again.'); return; }
+    }
+    conversationId = null;
+    log.textContent = '';
+    emergency.hidden = true;
+    suggestions.hidden = false;
+    greet();
+  }
+
+  function greet() {
+    addMessage('assistant', 'Hi! I can help with general dog and cat care. What would you like to know?');
+  }
+
+  sendBtn.addEventListener('click', function () { send(input.value); });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(input.value); }
+  });
+  input.addEventListener('input', updateCounter);
+  document.getElementById('clear').addEventListener('click', clearConversation);
+  suggestions.querySelectorAll('.chip').forEach(function (c) {
+    c.addEventListener('click', function () { send(c.textContent); });
+  });
+
+  let initial = [];
+  try { initial = JSON.parse(document.getElementById('initial-messages').textContent) || []; } catch (e) {}
+  if (initial.length) {
+    suggestions.hidden = true;
+    initial.forEach(function (m) { addMessage(m.role, m.content); });
+  } else { greet(); }
+})();

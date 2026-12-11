@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Environment / secrets  (NEVER commit these)
+.env
+*.env
+
+# Database (auto-created on first run)
+pawlife.db
+
+# Uploaded images (processed in memory, not stored unless STORE_IMAGES=1)
+uploads/
+
+# macOS / Windows junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# Test coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Trained model weights (large binary; ship separately or via LFS)
+# models/pet_health.onnx   <- uncomment this line if you do NOT want to ship the model
+
+# Test / demo images generated during development
+pawlife_test_images/
+sample.jpeg

@@ -1,0 +1,25 @@
+{
+ "_note": "PROVISIONAL classes. Finalise only after inspecting the dataset and consulting a vet; drop any class without enough reviewed images.",
+ "classes": {
+  "normal_appearance": {
+   "label": "Normal-looking area",
+   "next": "Nothing unusual was detected in this photo, but a photo cannot rule out a problem. If you are worried about your pet, book a consultation."
+  },
+  "skin_irritation": {
+   "label": "Visible skin irritation or rash-like appearance",
+   "next": "Keep the area clean, stop your pet licking or scratching it if you can, and book a consultation if it persists, spreads or looks sore."
+  },
+  "wound_lesion": {
+   "label": "Visible wound or lesion-like appearance",
+   "next": "Avoid applying creams or home remedies. A vet should look at wounds or lumps, especially if they are bleeding, swollen, growing or smell bad."
+  },
+  "eye_abnormality": {
+   "label": "Possible eye-area abnormality",
+   "next": "Eye problems can worsen quickly. Please book a consultation soon, or go to a clinic today if the eye is held shut, cloudy or injured."
+  },
+  "ear_abnormality": {
+   "label": "Possible ear-area abnormality",
+   "next": "Do not put drops or cleaners in the ear without advice. Book a consultation if there is discharge, odour, redness or head-shaking."
+  }
+ }
+}

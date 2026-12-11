@@ -1,0 +1,233 @@
+"""AI blueprint: pages, chat + image-screening APIs, and per-user history.
+Wired into app.py with init_ai(); the existing modules are not touched."""
+import secrets, sqlite3, time, hmac, datetime as dt
+from collections import defaultdict, deque
+from functools import wraps
+from flask import Blueprint, g, jsonify, render_template, request, session, redirect, url_for, flash
+
+import config
+from ai import safety
+from services import chat_service, image_service, storage_service
+
+AI_SCHEMA = """
+CREATE TABLE IF NOT EXISTS ai_conversations(id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), created_at TEXT, updated_at TEXT);
+CREATE TABLE IF NOT EXISTS ai_messages(id INTEGER PRIMARY KEY, conversation_id INTEGER NOT NULL REFERENCES ai_conversations(id),
+  role TEXT NOT NULL CHECK(role IN ('user','assistant')), content TEXT NOT NULL, created_at TEXT);
+CREATE TABLE IF NOT EXISTS ai_image_analyses(id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), pet_id INTEGER,
+  species TEXT, status TEXT, predicted_category TEXT, model_score REAL, uncertain INTEGER, model_version TEXT,
+  created_at TEXT, image_reference TEXT);
+CREATE INDEX IF NOT EXISTS idx_ai_conv_user ON ai_conversations(user_id);
+CREATE INDEX IF NOT EXISTS idx_ai_msg_conv ON ai_messages(conversation_id);
+CREATE INDEX IF NOT EXISTS idx_ai_img_user ON ai_image_analyses(user_id);
+"""
+
+_hits = defaultdict(deque)
+
+
+def _rate_limited(key, limit):
+    """In-memory sliding window (per process). Use Flask-Limiter + Redis if you deploy several workers."""
+    now, q = time.time(), _hits[key]
+    while q and now - q[0] > 60:
+        q.popleft()
+    if len(q) >= limit:
+        return True
+    q.append(now)
+    return False
+
+
+def _now():
+    return dt.datetime.now().isoformat(timespec="seconds")
+
+
+def _err(message, status):
+    return jsonify({"error": message}), status
+
+
+def init_ai(app, db_path, get_db):
+    con = sqlite3.connect(db_path)
+    con.executescript(AI_SCHEMA)
+    con.commit(); con.close()
+    app.config["MAX_CONTENT_LENGTH"] = (config.MAX_IMAGE_MB + 1) * 1024 * 1024
+    bp = Blueprint("ai", __name__)
+
+    @app.context_processor
+    def _csrf():
+        session.setdefault("csrf", secrets.token_urlsafe(32))
+        return {"csrf_token": session["csrf"]}
+
+    @bp.app_errorhandler(413)
+    def _too_big(_):
+        if request.path.startswith("/api/ai/"):
+            return _err(f"The photo is larger than {config.MAX_IMAGE_MB} MB.", 413)
+        return "Request too large", 413
+
+    def api(f):
+        @wraps(f)
+        def w(*a, **k):
+            if not g.user:
+                return _err("Please log in again.", 401)
+            if request.method != "GET":
+                sent, real = request.headers.get("X-CSRF-Token", ""), session.get("csrf", "")
+                if not real or not hmac.compare_digest(sent, real):
+                    return _err("Your session expired. Refresh the page and try again.", 403)
+            return f(*a, **k)
+        return w
+
+    def page(f):
+        @wraps(f)
+        def w(*a, **k):
+            if not g.user:
+                flash("Please log in first."); return redirect(url_for("login"))
+            return f(*a, **k)
+        return w
+
+    def owned_pet(pet_id):
+        if pet_id in (None, "", 0):
+            return None
+        try:
+            pid = int(pet_id)
+        except (TypeError, ValueError):
+            raise LookupError
+        pet = get_db().execute("SELECT * FROM dogs WHERE id=? AND user_id=?", (pid, g.user["id"])).fetchone()
+        if not pet:
+            raise LookupError
+        return pet
+
+    def my_pets():
+        return get_db().execute("SELECT id,name,pet_type FROM dogs WHERE user_id=? ORDER BY name", (g.user["id"],)).fetchall()
+
+    # ---- pages ---------------------------------------------------------------
+    @bp.get("/ai/assistant")
+    @page
+    def assistant():
+        db = get_db()
+        conv = db.execute("SELECT id FROM ai_conversations WHERE user_id=? ORDER BY updated_at DESC LIMIT 1", (g.user["id"],)).fetchone()
+        msgs = []
+        if conv:
+            msgs = [dict(r) for r in db.execute(
+                "SELECT role, content FROM ai_messages WHERE conversation_id=? ORDER BY id", (conv["id"],))]
+        return render_template("ai_assistant.html", pets=my_pets(), conversation_id=conv["id"] if conv else None,
+                               messages=msgs, max_chars=config.CHAT_MAX_CHARS, llm_ready=chat_service.llm_configured())
+
+    @bp.get("/ai/image-screening")
+    @page
+    def image_screening():
+        from services import local_model
+        _model_ready = local_model.model_available() or bool(config.IMAGE_INFERENCE_URL)
+        return render_template("ai_image_screening.html", pets=my_pets(), signs=safety.EMERGENCY_SIGNS,
+                               max_mb=config.MAX_IMAGE_MB, store_images=config.STORE_IMAGES,
+                               model_ready=_model_ready)
+
+    # ---- chat ----------------------------------------------------------------
+    @bp.post("/api/ai/chat")
+    @api
+    def chat():
+        if _rate_limited(("chat", g.user["id"]), config.CHAT_RATE_PER_MIN):
+            return _err("You are sending messages too quickly. Wait a moment.", 429)
+        data = request.get_json(silent=True) or {}
+        try:
+            message = chat_service.clean_message(data.get("message"))
+        except chat_service.ChatInputError as e:
+            return _err(str(e), 400)
+        try:
+            pet = owned_pet(data.get("pet_id"))
+        except LookupError:
+            return _err("That pet was not found on your account.", 404)
+
+        db, uid = get_db(), g.user["id"]
+        conv_id = data.get("conversation_id")
+        if conv_id:
+            ok = db.execute("SELECT id FROM ai_conversations WHERE id=? AND user_id=?", (conv_id, uid)).fetchone() \
+                if isinstance(conv_id, int) else None
+            if not ok:
+                return _err("Conversation not found.", 404)
+        else:
+            conv_id = db.execute("INSERT INTO ai_conversations(user_id,created_at,updated_at) VALUES(?,?,?)",
+                                 (uid, _now(), _now())).lastrowid
+        # History comes from the server, so the browser cannot forge assistant turns.
+        history = [dict(r) for r in db.execute(
+            "SELECT role, content FROM ai_messages WHERE conversation_id=? ORDER BY id DESC LIMIT ?",
+            (conv_id, config.CHAT_HISTORY_TURNS))][::-1]
+        result = chat_service.answer(message, history, pet)
+        db.execute("INSERT INTO ai_messages(conversation_id,role,content,created_at) VALUES(?,?,?,?)", (conv_id, "user", message, _now()))
+        db.execute("INSERT INTO ai_messages(conversation_id,role,content,created_at) VALUES(?,?,?,?)", (conv_id, "assistant", result["reply"], _now()))
+        db.execute("UPDATE ai_conversations SET updated_at=? WHERE id=?", (_now(), conv_id))
+        db.commit()
+        return jsonify({"reply": result["reply"], "urgency": result["urgency"],
+                        "disclaimer": result["disclaimer"], "conversation_id": conv_id})
+
+    # ---- image screening -----------------------------------------------------
+    @bp.post("/api/ai/image-screening")
+    @api
+    def screening():
+        if _rate_limited(("img", g.user["id"]), config.IMAGE_RATE_PER_MIN):
+            return _err("Too many uploads. Wait a minute and try again.", 429)
+        species = (request.form.get("species") or "").lower()
+        if species not in image_service.SPECIES:
+            return _err("Choose dog or cat. Other species are not supported yet.", 400)
+        try:
+            pet = owned_pet(request.form.get("pet_id"))
+        except LookupError:
+            return _err("That pet was not found on your account.", 404)
+        f = request.files.get("image")
+        if not f:
+            return _err("Choose a photo to upload.", 400)
+        try:
+            jpeg, issue = image_service.prepare_image(f.read(config.MAX_IMAGE_MB * 1024 * 1024 + 1))
+        except image_service.ImageRejected as e:
+            return _err(str(e), 400)
+
+        result = image_service.screen(jpeg, species, issue)
+        signs = [s for s in request.form.getlist("signs") if s in safety.EMERGENCY_SIGNS]
+        result["emergency"] = bool(signs)
+        result["emergency_message"] = safety.EMERGENCY_REPLY if signs else None
+        result["disclaimer"] = "AI-assisted image screening only. It is not a veterinary diagnosis."
+
+        result["analysis_id"] = None
+        if result["status"] != "unavailable":
+            ref = storage_service.save_private(g.user["id"], jpeg) if config.STORE_IMAGES else None
+            cur = get_db().execute(
+                "INSERT INTO ai_image_analyses(user_id,pet_id,species,status,predicted_category,model_score,uncertain,model_version,created_at,image_reference) "
+                "VALUES(?,?,?,?,?,?,?,?,?,?)",
+                (g.user["id"], pet["id"] if pet else None, species, result["status"], result["predicted_category"],
+                 result["model_score"], int(result["uncertain"]), result["model_version"], _now(), ref))
+            get_db().commit()
+            result["analysis_id"] = cur.lastrowid
+        return jsonify(result)
+
+    # ---- history -------------------------------------------------------------
+    @bp.get("/api/ai/history")
+    @api
+    def history():
+        db, uid = get_db(), g.user["id"]
+        convs = [{"id": f"chat-{r['id']}", "updated_at": r["updated_at"], "preview": (r["preview"] or "")[:80]}
+                 for r in db.execute(
+                     "SELECT c.id, c.updated_at, (SELECT content FROM ai_messages m WHERE m.conversation_id=c.id AND m.role='user' ORDER BY m.id LIMIT 1) preview "
+                     "FROM ai_conversations c WHERE c.user_id=? ORDER BY c.updated_at DESC LIMIT 50", (uid,))]
+        imgs = [{"id": f"image-{r['id']}", "created_at": r["created_at"], "species": r["species"], "status": r["status"],
+                 "predicted_category": r["predicted_category"], "model_score": r["model_score"]}
+                for r in db.execute("SELECT * FROM ai_image_analyses WHERE user_id=? ORDER BY id DESC LIMIT 50", (uid,))]
+        return jsonify({"conversations": convs, "image_analyses": imgs})
+
+    @bp.delete("/api/ai/history/<item_id>")
+    @api
+    def delete_history(item_id):
+        kind, _, raw = item_id.partition("-")
+        if not raw.isdigit() or kind not in ("chat", "image"):
+            return _err("Not found.", 404)
+        db, uid, n = get_db(), g.user["id"], int(raw)
+        if kind == "chat":
+            if not db.execute("SELECT 1 FROM ai_conversations WHERE id=? AND user_id=?", (n, uid)).fetchone():
+                return _err("Not found.", 404)           # same answer for "missing" and "someone else's"
+            db.execute("DELETE FROM ai_messages WHERE conversation_id=?", (n,))
+            db.execute("DELETE FROM ai_conversations WHERE id=?", (n,))
+        else:
+            row = db.execute("SELECT image_reference FROM ai_image_analyses WHERE id=? AND user_id=?", (n, uid)).fetchone()
+            if not row:
+                return _err("Not found.", 404)
+            storage_service.delete(row["image_reference"])
+            db.execute("DELETE FROM ai_image_analyses WHERE id=?", (n,))
+        db.commit()
+        return jsonify({"deleted": item_id})
+
+    app.register_blueprint(bp)

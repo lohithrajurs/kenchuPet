@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/ai.css') }}">{% endblock %}
+{% block body %}
+<div class="ai-page">
+  <section class="page-header" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;">
+    <div>
+      <h1>Photo health check</h1>
+      <p class="muted">Upload a clear photo of the area you are worried about. The result is a cautious visual check, not a diagnosis.</p>
+    </div>
+    {% if model_ready %}<span class="offline-badge">📶 Offline model ready</span>{% endif %}
+  </section>
+
+  {% if not model_ready %}
+  <p class="notice">The image model is not fully trained yet. Photos are checked for quality only.
+    See <code>training/README.md</code> to train and enable the model.</p>
+  {% endif %}
+
+  <div id="emergency" class="notice danger" role="alert" hidden></div>
+
+  <form id="screen-form" class="card" novalidate>
+    <div class="screen-grid">
+      <div>
+        <label for="species">Species
+          <select id="species" name="species" required>
+            <option value="">Choose one</option><option value="dog">Dog</option><option value="cat">Cat</option>
+          </select>
+        </label>
+        <label for="pet">Pet (optional)
+          <select id="pet" name="pet_id">
+            <option value="">No pet selected</option>
+            {% for p in pets %}<option value="{{ p['id'] }}" data-type="{{ p['pet_type']|lower }}">{{ p['name'] }} ({{ p['pet_type'] }})</option>{% endfor %}
+          </select>
+        </label>
+        <div class="file-row">
+          <label class="btn alt" for="file">Choose photo</label>
+          <label class="btn alt" for="camera">Take photo</label>
+        </div>
+        <input class="visually-hidden" type="file" id="file" accept="image/jpeg,image/png,image/webp">
+        <input class="visually-hidden" type="file" id="camera" accept="image/*" capture="environment">
+        <p class="muted">JPEG, PNG or WebP, up to {{ max_mb }} MB. Good light, in focus, affected area filling the frame.</p>
+      </div>
+      <div class="preview-box" id="preview" aria-live="polite">No photo chosen</div>
+    </div>
+
+    <fieldset class="signs">
+      <legend>Is your pet showing any of these right now?</legend>
+      {% for key, text in signs.items() %}
+      <label class="check-row"><input type="checkbox" name="signs" value="{{ key }}"> {{ text }}</label>
+      {% endfor %}
+    </fieldset>
+
+    <label class="check-row"><input type="checkbox" id="consent" required>
+      <span>I agree to send this photo to PawLife's image-analysis service.
+      {% if store_images %}The photo is kept privately in my account until I delete it.{% else %}The photo is not kept after the result is shown.{% endif %}
+      The result is saved in my history until I delete it.</span></label>
+
+    <button class="btn" id="analyse" type="submit">Analyse photo</button>
+    <p id="form-error" class="notice danger" role="alert" hidden></p>
+  </form>
+
+  <section id="result" class="card result" aria-live="polite" aria-busy="false" hidden></section>
+
+  <section class="card">
+    <h2>Your recent screenings</h2>
+    <div id="history"><p class="muted">Loading…</p></div>
+  </section>
+
+  <p class="muted">Screening cannot confirm or rule out a condition. If your pet seems unwell, <a href="{{ url_for('consult') }}">book a vet consultation</a>.</p>
+</div>
+<script src="{{ url_for('static', filename='js/image-screening.js') }}" defer></script>
+{% endblock %}

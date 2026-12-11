@@ -1,0 +1,73 @@
+"""Lazy-loading ONNX inference service (CPU, in-process, no network).
+
+Expected layout:
+  models/
+    pet_health.onnx      – trained MobileNetV2 classifier (see training/export_onnx.py)
+    metadata.json        – {"class_names":[...], "image_size":224, "model_version":"..."}
+
+If those files are missing the module reports MODEL_AVAILABLE=False and the caller falls back
+to the remote inference service (IMAGE_INFERENCE_URL) or quality-check-only mode.
+
+Input contract:
+  - PIL Image (RGB, any size) is resized and normalised inside predict().
+  - Returns {"scores": {class: probability}, "model_version": str}
+
+Preprocessing mirrors MobileNetV2 preprocess_input (scales [-1, 1]) so it matches the
+training/export_onnx.py script which bakes that step into the ONNX graph.
+"""
+import io, json, logging, os
+import numpy as np
+from PIL import Image
+
+log = logging.getLogger("pawlife.local_model")
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_MODEL_DIR = os.path.join(_HERE, "..", "models")
+_ONNX_PATH = os.path.join(_MODEL_DIR, "pet_health.onnx")
+_META_PATH = os.path.join(_MODEL_DIR, "metadata.json")
+
+# Populated on first call to predict()
+_session = None
+_meta = None
+
+
+def model_available():
+    """Return True only when the ONNX model and metadata files exist on disk."""
+    return os.path.isfile(_ONNX_PATH) and os.path.isfile(_META_PATH)
+
+
+def _load():
+    global _session, _meta
+    if _session is not None:
+        return
+    import onnxruntime as rt
+    log.info("Loading ONNX model from %s", _ONNX_PATH)
+    opts = rt.SessionOptions()
+    opts.log_severity_level = 3  # suppress verbose ORT output
+    # Limit to 2 intra-op threads; image screening is not throughput-critical.
+    opts.intra_op_num_threads = 2
+    _session = rt.InferenceSession(_ONNX_PATH, sess_options=opts, providers=["CPUExecutionProvider"])
+    with open(_META_PATH, encoding="utf-8") as f:
+        _meta = json.load(f)
+    log.info("Model loaded: %s, classes: %s", _meta.get("model_version"), _meta.get("class_names"))
+
+
+def predict(pil_image: Image.Image) -> dict:
+    """
+    Args:
+        pil_image: PIL Image (RGB).  Caller is responsible for pre-validating the file.
+    Returns:
+        {"scores": {class_name: float}, "model_version": str}
+    """
+    _load()
+    size = _meta["image_size"]
+    img = pil_image.resize((size, size), Image.BILINEAR)
+    # Normalise to [-1, 1] – matches MobileNetV2 preprocess_input inside the ONNX graph.
+    x = np.array(img, dtype="float32")          # (H, W, 3), range [0, 255]
+    x = x / 127.5 - 1.0
+    x = x[np.newaxis]                           # (1, H, W, 3)
+    input_name = _session.get_inputs()[0].name
+    probs = _session.run(None, {input_name: x})[0][0]  # (num_classes,)
+    classes = _meta["class_names"]
+    scores = {c: float(p) for c, p in zip(classes, probs)}
+    return {"scores": scores, "model_version": str(_meta.get("model_version", "local"))}

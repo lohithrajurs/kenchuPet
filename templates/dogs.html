@@ -1,0 +1,59 @@
+{% extends "base.html" %}{% block body %}
+<section class="page-header">
+  <span class="eyebrow">My pets</span>
+  <h1>Pets you care for</h1>
+  <p class="muted">Build a profile for companion or farm animals. Donor clearance must come from a veterinarian.</p>
+</section>
+
+{% for d, checks, ok in dogs %}
+<div class="card pet-card">
+  <div class="pet-card-head">
+    <div>
+      <b>{{ d['name'] }}</b>
+      <span class="pet-badge">{{ d['pet_type'] or 'Dog' }}</span>
+    </div>
+    <span class="tag {{ 'green' if ok else 'red' }}">{{ 'Potential donor' if ok else 'Clearance not recorded' }}</span>
+  </div>
+  <p class="muted">{{ d['breed'] }}, {{ d['age'] }} yrs, {{ d['weight'] }} kg</p>
+  <p><b>Blood type:</b> {{ d['blood'] }}</p>
+  <ul>{% for rule, p in checks %}<li class="{{ 'pass' if p else 'fail' }}">{{ rule }}: {{ 'Passed' if p else 'Not met' }}</li>{% endfor %}</ul>
+</div>
+{% else %}
+<p class="muted">Add your first pet below.</p>
+{% endfor %}
+
+<h2>Add a pet</h2>
+<form method="post" class="card narrow">
+  <label>Species<input name="pet_type" list="pet-types" placeholder="e.g. Dog, Cat, Horse, Chicken" required></label>
+  <datalist id="pet-types">{% for type in pet_types %}<option value="{{ type }}">{% endfor %}</datalist>
+  <label>Name<input name="name" required></label>
+  <label>Breed<input name="breed" required></label>
+  <label>Age (years)<input name="age" type="number" min="0" max="100" required></label>
+  <label>Weight (kg)<input name="weight" type="number" step="0.1" min="0.1" required></label>
+  <label>Blood type (use the veterinarian's recorded type)<input id="pet-blood" name="blood" list="blood-types" required></label>
+  <datalist id="blood-types"></datalist>
+  <label>Last donation date (if any)<input name="last_donation" type="date"></label>
+  <label class="check"><input type="checkbox" name="vaccinated"> Vaccinations up to date</label>
+  <label class="check"><input type="checkbox" name="healthy"> Healthy, no current illness</label>
+  <label class="check"><input type="checkbox" name="vet_cleared"> My veterinarian has cleared this pet to donate</label>
+  <p class="medical-note">A profile or blood-type match is not medical clearance. A veterinarian must confirm donor fitness and perform the appropriate compatibility tests before any transfusion.</p>
+  <button class="btn">Save pet</button>
+</form>
+<script>
+  const speciesInput = document.querySelector('[name="pet_type"]');
+  const bloodList = document.getElementById('blood-types');
+  const bloodInput = document.getElementById('pet-blood');
+  function updateBloodTypes() {
+    const species = speciesInput.value.trim().toLowerCase();
+    const types = species === 'dog' ? {{ canine_blood|tojson }} : species === 'cat' ? {{ feline_blood|tojson }} : [];
+    bloodList.replaceChildren(...types.map(type => {
+      const option = document.createElement('option');
+      option.value = type;
+      return option;
+    }));
+    bloodInput.placeholder = types.length ? 'Select or enter a listed type' : 'Enter the type recorded by your veterinarian';
+  }
+  speciesInput.addEventListener('input', updateBloodTypes);
+  updateBloodTypes();
+</script>
+{% endblock %}

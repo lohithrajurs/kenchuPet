@@ -1,0 +1,12 @@
+{
+ "class_names": [
+  "normal_appearance",
+  "skin_irritation",
+  "wound_lesion",
+  "eye_abnormality",
+  "ear_abnormality"
+ ],
+ "image_size": 224,
+ "model_version": "smoke-test-v0",
+ "note": "Random-weight smoke-test model. Replace with trained model from training/export_onnx.py."
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="{{ csrf_token }}">
+<title>PawLife</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">{% block head %}{% endblock %}</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand-wrap">
+      <a class="logo" href="{{ url_for('home') if not g.user else url_for('dashboard') }}">🐾 PawLife</a>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme">🌙</button>
+    </div>
+    <nav class="side-nav">
+      {% if g.user %}
+        <a href="{{ url_for('dashboard') }}"><span>🏠</span> Dashboard</a>
+        <a href="{{ url_for('blood_requests') }}"><span>💝</span> Donate</a>
+        <a href="{{ url_for('dogs') }}"><span>🐾</span> My pets</a>
+        <a href="{{ url_for('consult') }}"><span>🩺</span> Consult</a>
+        <a href="{{ url_for('ai.assistant') }}"><span>💬</span> AI assistant</a>
+        <a href="{{ url_for('ai.image_screening') }}"><span>📷</span> Image screening</a>
+        <a href="{{ url_for('shop') }}"><span>🛍️</span> Shop</a>
+        <a href="{{ url_for('cart') }}"><span>🛒</span> Cart ({{ cart_count }})</a>
+      {% else %}
+        <a href="{{ url_for('home') }}"><span>🏠</span> Home</a>
+        <a href="{{ url_for('blood_requests') }}"><span>💝</span> Donate</a>
+        <a href="{{ url_for('shop') }}"><span>🛍️</span> Shop</a>
+        <a href="{{ url_for('login') }}"><span>🔐</span> Log in</a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-footer">
+      {% if g.user %}<span class="pts">{{ g.user['points'] }} paw points</span><a href="{{ url_for('logout') }}">Log out</a>{% else %}<a href="{{ url_for('login') }}">Log in</a>{% endif %}
+    </div>
+  </aside>
+  <main class="content-area">
+    {% for m in get_flashed_messages() %}<p class="flash">{{ m }}</p>{% endfor %}
+    {% block body %}{% endblock %}
+  </main>
+</div>
+<script>
+  const body = document.body;
+  const btn = document.getElementById('themeToggle');
+  const saved = localStorage.getItem('pawlife-theme');
+  if (saved === 'dark') {
+    body.classList.add('dark-mode');
+    if (btn) btn.textContent = '☀️';
+  }
+  btn && btn.addEventListener('click', () => {
+    const isDark = body.classList.toggle('dark-mode');
+    localStorage.setItem('pawlife-theme', isDark ? 'dark' : 'light');
+    btn.textContent = isDark ? '☀️' : '🌙';
+  });
+</script>
+</body></html>
