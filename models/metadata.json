@@ -1,12 +1,19 @@
 {
  "class_names": [
+  "ear_abnormality",
+  "eye_abnormality",
   "normal_appearance",
   "skin_irritation",
-  "wound_lesion",
-  "eye_abnormality",
-  "ear_abnormality"
+  "wound_lesion"
  ],
  "image_size": 224,
- "model_version": "smoke-test-v0",
- "note": "DEMO MODEL — random weights, results are meaningless. Run training/auto_train.bat (Windows) or bash training/auto_train.sh (Mac/Linux) to replace with a properly trained model. The app will automatically detect the new model and remove the demo warning banner."
+ "preprocessing": "MobileNetV2 preprocess_input inside model; input = raw 0-255 RGB float32",
+ "model_version": "mobilenetv2-pawlife-v1",
+ "training_script": "training/train.py",
+ "dataset_manifest": "data/split.csv",
+ "epochs_phase1": 15,
+ "epochs_phase2": 5,
+ "num_classes": 5,
+ "note": "Trained MobileNetV2 classifier. Use training/export_onnx.py to convert to ONNX.",
+ "onnx_exported": true
 }

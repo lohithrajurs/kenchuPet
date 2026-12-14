@@ -55,45 +55,27 @@ def _decode(path, label):
 
 
 def _augment(img, label):
-    """Mild augmentation that preserves lesion appearance."""
+    """Mild augmentation that preserves lesion appearance.
+    Uses only standard tf.image ops (no raw_ops) for compatibility with TF 2.x.
+    """
     img = tf.image.random_flip_left_right(img)
-    img = tf.image.random_brightness(img, 0.1)
-    img = tf.image.random_contrast(img, 0.85, 1.15)
-    img = tf.image.random_saturation(img, 0.85, 1.15)
-    # Random rotation up to ~8 degrees via crop-and-resize.
-    img = _random_rotate(img, max_angle=0.14)
-    # Random zoom: crop a random region between 90-100% of the image.
+    img = tf.image.random_flip_up_down(img)
+    img = tf.image.random_brightness(img, 0.12)
+    img = tf.image.random_contrast(img, 0.82, 1.18)
+    img = tf.image.random_saturation(img, 0.80, 1.20)
+    img = tf.image.random_hue(img, 0.04)
+    # Random crop-and-resize (simulates zoom).
     img = _random_zoom(img, zoom_range=0.10)
+    # Clip to valid float range after augmentation.
+    img = tf.clip_by_value(img, 0.0, 255.0)
     return img, label
 
 
-def _random_rotate(img, max_angle=0.14):
-    """Rotate by a random angle in [-max_angle, max_angle] radians."""
-    import tensorflow as tf
-    angle = tf.random.uniform([], -max_angle, max_angle)
-    img = tf.cast(img, tf.float32)
-    cos_a = tf.math.cos(angle)
-    sin_a = tf.math.sin(angle)
-    h, w = SIZE, SIZE
-    cx, cy = w / 2.0, h / 2.0
-    transform = [cos_a, -sin_a, cx - cx * cos_a + cy * sin_a,
-                 sin_a,  cos_a, cy - cx * sin_a - cy * cos_a,
-                 0.0, 0.0]
-    transform = tf.cast([transform], tf.float32)
-    img = tf.raw_ops.ImageProjectiveTransformV3(
-        images=img[None],
-        transforms=transform,
-        output_shape=[h, w],
-        interpolation="BILINEAR",
-        fill_mode="REFLECT"
-    )[0]
-    return img
-
-
 def _random_zoom(img, zoom_range=0.10):
+    """Crop a random region (90-100% of image size) then resize back."""
     scale = tf.random.uniform([], 1.0 - zoom_range, 1.0)
-    new_h = tf.cast(SIZE * scale, tf.int32)
-    new_w = tf.cast(SIZE * scale, tf.int32)
+    new_h = tf.cast(tf.cast(SIZE, tf.float32) * scale, tf.int32)
+    new_w = tf.cast(tf.cast(SIZE, tf.float32) * scale, tf.int32)
     img = tf.image.random_crop(img, [new_h, new_w, 3])
     img = tf.image.resize(img, [SIZE, SIZE])
     return img

@@ -14,8 +14,13 @@ REQUIRED = ["image_path", "species", "label", "source", "license", "review_statu
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("manifest"); ap.add_argument("--min-per-class", type=int, default=100)
-    ap.add_argument("--seed", type=int, default=42); ap.add_argument("--out", default="training/data/split.csv")
+    ap.add_argument("--seed", type=int, default=42)
+    # Default: place split.csv alongside the manifest (avoids path-nesting when run from subdirs)
+    ap.add_argument("--out", default=None, help="Output path for split.csv. Defaults to <manifest_dir>/split.csv")
     a = ap.parse_args()
+    # Resolve output path: default to <manifest_dir>/split.csv so it's always next to the manifest.
+    if a.out is None:
+        a.out = str(Path(a.manifest).parent / "split.csv")
 
     root = Path(a.manifest).parent
     rows = list(csv.DictReader(open(a.manifest, newline="", encoding="utf-8")))
