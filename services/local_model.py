@@ -79,9 +79,9 @@ def predict(pil_image: Image.Image) -> dict:
     _load()
     size = _meta["image_size"]
     img = pil_image.resize((size, size), Image.BILINEAR)
-    # Normalise to [-1, 1] – matches MobileNetV2 preprocess_input inside the ONNX graph.
+    # Pass raw 0-255 float32: the ONNX graph bakes in MobileNetV2 preprocessing
+    # (Rescaling scale=1/127.5, offset=-1) via export_onnx.py, so do NOT scale here.
     x = np.array(img, dtype="float32")          # (H, W, 3), range [0, 255]
-    x = x / 127.5 - 1.0
     x = x[np.newaxis]                           # (1, H, W, 3)
     input_name = _session.get_inputs()[0].name
     probs = _session.run(None, {input_name: x})[0][0]  # (num_classes,)

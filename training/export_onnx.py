@@ -38,11 +38,10 @@ def main():
     meta = json.load(open(a.meta, encoding="utf-8"))
     size = meta["image_size"]
 
-    # Wrap so preprocessing (scale to [-1,1]) is inside the ONNX graph.
-    inp = tf.keras.Input(shape=(size, size, 3), dtype="float32", name="image_input")
-    x = tf.keras.layers.Rescaling(scale=1.0 / 127.5, offset=-1.0)(inp)
-    out = keras_model(x)
-    export_model = tf.keras.Model(inp, out)
+    # The Keras model already bakes in MobileNetV2 preprocess_input (scales 0-255 → [-1,1])
+    # via the layer added in train.py.  Do NOT add another Rescaling wrapper here — that
+    # would double-preprocess the input and cause all predictions to be wrong.
+    export_model = keras_model
 
     input_signature = [tf.TensorSpec(shape=[None, size, size, 3], dtype=tf.float32, name="image_input")]
     onnx_model, _ = tf2onnx.convert.from_keras(export_model, input_signature=input_signature, opset=17)
@@ -55,7 +54,8 @@ def main():
     # Quick round-trip sanity check.
     import onnxruntime as rt
     sess = rt.InferenceSession(onnx_path, providers=["CPUExecutionProvider"])
-    dummy = np.random.rand(1, size, size, 3).astype("float32")
+    # Use 0-255 range to match the expected input of the ONNX graph (preprocessing is baked in).
+    dummy = np.random.randint(0, 256, (1, size, size, 3)).astype("float32")
     result = sess.run(None, {"image_input": dummy})[0]
     classes = meta["class_names"]
     print(f"Sanity check – dummy probs: {dict(zip(classes, result[0].round(3)))}")
