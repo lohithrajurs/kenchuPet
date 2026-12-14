@@ -201,22 +201,22 @@ def _offline_answer(message, history, pet):
 
     # --- intent: greeting ---
     if _GREET.match(message.strip()):
-        return _greet_reply(pet), "routine", "intent", []
+        return _greet_reply(pet), "routine", "intent", [], ""
 
     # --- intent: thanks / acknowledgement ---
     if _THANKS.match(message.strip()):
-        return "You're welcome! Let me know if you have any other questions about your pet.", "routine", "intent", []
+        return "You're welcome! Let me know if you have any other questions about your pet.", "routine", "intent", [], ""
 
     # --- intent: capabilities ---
     if _HELP.search(message):
-        return _help_reply(pet), "routine", "intent", []
+        return _help_reply(pet), "routine", "intent", [], ""
 
     # --- intent: navigation ---
     for key, pat in _NAV.items():
         if pat.search(message):
             reply = _nav_reply(key, pet)
             if reply:
-                return reply, "routine", "intent", []
+                return reply, "routine", "intent", [], ""
 
     # --- context: continue from last turn if very short ---
     effective_query = message
@@ -226,14 +226,14 @@ def _offline_answer(message, history, pet):
             effective_query = last_user + " " + message
 
     species = knowledge.detect_species(effective_query, pet["pet_type"] if pet else None)
-    notes = knowledge.search(effective_query, species, min_score=6.5)
+    notes = knowledge.search(effective_query, species)
 
     if notes:
         reply, urgency = _triage(notes, effective_query, pet)
-        return reply, urgency, "faq", notes
+        return reply, urgency, "faq", notes, notes[0].get("topic", "")
 
     # --- no match ---
-    return safety.NO_ANSWER_REPLY, "routine", "no_match", []
+    return safety.NO_ANSWER_REPLY, "routine", "no_match", [], ""
 
 
 # ---- public API -----------------------------------------------------------
@@ -263,17 +263,18 @@ def answer(message, history=None, pet=None):
                 return {**base, "reply": safety.MEDICATION_REPLY, "urgency": "routine", "source": "output_filter"}
             follow_up = knowledge.related_questions(notes,
                                                     pet["pet_type"].lower() if pet else None, n=3)
+            topic = notes[0].get("topic", "") if notes else ""
             return {**base, "reply": text[:2500], "urgency": "routine",
-                    "source": "model", "follow_up": follow_up}
+                    "source": "model", "follow_up": follow_up, "topic": topic}
         except Exception as exc:
             log.warning("LLM call failed: %s", type(exc).__name__)
             # fall through to offline engine
 
-    reply, urgency, source, notes = _offline_answer(message, history, pet)
+    reply, urgency, source, notes, topic = _offline_answer(message, history, pet)
     # Build follow-up suggestions from the retrieved notes
     follow_up: list[str] = []
     if source == "faq" and notes:
         sp = knowledge.detect_species(message, pet["pet_type"] if pet else None)
         follow_up = knowledge.related_questions(notes, sp, n=3)
     return {**base, "reply": reply, "urgency": urgency, "source": source,
-            "follow_up": follow_up}
+            "follow_up": follow_up, "topic": topic}

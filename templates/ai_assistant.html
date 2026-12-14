@@ -5,9 +5,54 @@
   <section class="page-header" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;">
     <div>
       <h1>Pet-care assistant</h1>
-      <p class="muted">Ask about feeding, vaccines, grooming or symptoms to watch. General information only — not a diagnosis.</p>
+      <p class="muted">Ask anything about feeding, vaccines, symptoms, grooming or behaviour. General information only — not a diagnosis.</p>
     </div>
-    {% if not llm_ready %}<span class="offline-badge">📶 Offline</span>{% endif %}
+    {% if not llm_ready %}<span class="offline-badge">📶 Offline FAQ mode</span>{% endif %}
+  </section>
+
+  <!-- Quick topic grid -->
+  <section class="topic-grid" aria-label="Browse by topic">
+    <button type="button" class="topic-card" data-query="what should I feed my dog" data-species="dog">
+      <span class="topic-icon">🍖</span><span>Nutrition &amp; Food</span>
+    </button>
+    <button type="button" class="topic-card" data-query="my pet has symptoms what should I watch for">
+      <span class="topic-icon">🩺</span><span>Symptoms</span>
+    </button>
+    <button type="button" class="topic-card" data-query="what vaccinations does my pet need">
+      <span class="topic-icon">💉</span><span>Vaccines</span>
+    </button>
+    <button type="button" class="topic-card" data-query="my dog is showing aggressive or anxious behaviour">
+      <span class="topic-icon">🐾</span><span>Behaviour</span>
+    </button>
+    <button type="button" class="topic-card" data-query="how do I groom my pet">
+      <span class="topic-icon">✂️</span><span>Grooming</span>
+    </button>
+    <button type="button" class="topic-card" data-query="what are signs of emergency in my pet">
+      <span class="topic-icon">🚨</span><span>Emergencies</span>
+    </button>
+    <button type="button" class="topic-card" data-query="how to give my pet medication or tablet">
+      <span class="topic-icon">💊</span><span>Medication</span>
+    </button>
+    <button type="button" class="topic-card" data-query="when should I take my pet to the vet">
+      <span class="topic-icon">🏥</span><span>Vet visits</span>
+    </button>
+  </section>
+
+  <!-- Quick symptom row -->
+  <section class="symptom-row-wrap" aria-label="Quick symptoms">
+    <span class="symptom-label">Quick symptom:</span>
+    <div class="symptom-row">
+      <button type="button" class="symptom-chip" data-query="my pet is not eating">Not eating</button>
+      <button type="button" class="symptom-chip" data-query="my pet is vomiting">Vomiting</button>
+      <button type="button" class="symptom-chip" data-query="my pet has diarrhoea">Diarrhoea</button>
+      <button type="button" class="symptom-chip" data-query="my dog is limping">Limping</button>
+      <button type="button" class="symptom-chip" data-query="my pet is scratching and itching">Scratching</button>
+      <button type="button" class="symptom-chip" data-query="my pet has eye discharge or cloudiness">Eye problem</button>
+      <button type="button" class="symptom-chip" data-query="my pet is shaking its head or has ear discharge">Ear issue</button>
+      <button type="button" class="symptom-chip" data-query="my pet seems very tired and weak">Lethargy</button>
+      <button type="button" class="symptom-chip" data-query="my pet is drinking a lot of water">Excess thirst</button>
+      <button type="button" class="symptom-chip" data-query="my pet is coughing or sneezing">Coughing</button>
+    </div>
   </section>
 
   <div id="emergency" class="notice danger" role="alert" hidden>
@@ -45,7 +90,7 @@
       </div>
       <div class="composer-row">
         <label for="msg" class="visually-hidden">Your question</label>
-        <textarea id="msg" rows="2" maxlength="{{ max_chars }}" placeholder="Ask a pet-care question (e.g. my dog is limping)"></textarea>
+        <textarea id="msg" rows="2" maxlength="{{ max_chars }}" placeholder="Ask a pet-care question (e.g. my dog is limping after playing)"></textarea>
         <button type="button" id="send" class="btn">Send</button>
       </div>
       <span class="counter" id="counter" aria-hidden="true"></span>
@@ -57,7 +102,7 @@
       Your messages are sent to a third-party AI provider and saved in your account until you clear the conversation.
     {% else %}
       The assistant runs <strong>offline on this device</strong> — no messages leave PawLife.
-      Answers come from PawLife's reviewed pet-care FAQ.
+      Answers come from PawLife's reviewed pet-care FAQ ({{ kb_size or 176 }} entries).
       Conversations are saved in your account until you start a new chat.
     {% endif %}
     Do not rely on this assistant in an emergency.

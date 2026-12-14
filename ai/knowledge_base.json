@@ -15,7 +15,8 @@
   "answer": "One skipped meal in an otherwise bright, active dog is often not serious. Note: how long it has gone on, whether your dog is drinking, vomiting, has diarrhoea, seems tired or in pain, and any recent change in food, treats or routine. Offer water and their usual food. Book a vet visit if appetite loss lasts more than 24 hours (sooner for puppies, seniors or dogs with health conditions) or comes with vomiting, lethargy or other symptoms.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "cat-001",
@@ -33,7 +34,8 @@
   "answer": "Cats should not go long without food. If your cat has eaten nothing for 24 hours, see a vet promptly, because prolonged fasting can lead to serious liver problems in cats. Note whether they are drinking, hiding, vomiting, or using the litter tray normally, and any recent changes in food or stress at home.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "cat-002",
@@ -50,7 +52,8 @@
   "answer": "Useful details: how many times and over how long, what the vomit looks like (food, foam, hair, blood), whether your cat is eating, drinking and passing stool normally, any new foods, plants or objects they could have swallowed, and any known conditions. Repeated vomiting, blood, lethargy or inability to keep water down needs prompt veterinary attention.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-002",
@@ -67,7 +70,8 @@
   "answer": "A single episode in a dog who is otherwise bright and eating is often minor. Note the number of episodes, what the vomit looks like, and whether your dog could have eaten something unusual. See a vet if vomiting repeats, contains blood, comes with lethargy, belly pain or a swollen abdomen, or if your dog is a puppy, senior or has other conditions.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-003",
@@ -86,7 +90,8 @@
   "answer": "Puppies usually start a vaccination series at around 6-8 weeks, with boosters every few weeks until about 16 weeks, then a booster later. Core vaccines commonly cover distemper, parvovirus and adenovirus, and rabies where required by local law. Your vet will set the exact schedule for your region and your puppy's risk. Keep your puppy away from unknown dogs and public ground until the series is complete.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "cat-003",
@@ -105,7 +110,8 @@
   "answer": "Kittens usually begin vaccines at around 8-9 weeks, with boosters every few weeks until about 16 weeks. Core vaccines commonly protect against feline panleukopenia, herpesvirus and calicivirus, plus rabies where required. Your vet will advise the schedule and any extra vaccines based on whether your cat goes outdoors.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-001",
@@ -124,7 +130,8 @@
   "answer": "Change food gradually over about 7-10 days: roughly 25% new food and 75% old for the first days, then 50/50, then 75/25, then fully new. Mild soft stool can happen, but stop and call your vet if there is repeated vomiting, severe diarrhoea or your pet refuses to eat. Cats can be fussy, so go slower for them.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-002",
@@ -144,7 +151,8 @@
   "answer": "Adult dogs and cats are usually fed two meals a day; puppies and kittens need more frequent, smaller meals. Follow the feeding guide on a complete-and-balanced pet food as a starting point, then adjust with your vet based on body condition, age and activity. Fresh water should always be available.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-003",
@@ -165,7 +173,8 @@
   "answer": "Common dangers include chocolate, grapes and raisins, onions and garlic, xylitol (a sweetener found in some gum and baked goods), alcohol, caffeine and cooked bones. If your pet has eaten any of these, contact a vet or poison helpline immediately instead of waiting for symptoms.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-004",
@@ -186,7 +195,8 @@
   "answer": "Short-coated pets usually need a brush weekly; long-coated pets benefit from brushing several times a week to prevent mats. Bathe dogs only as needed with a pet-specific shampoo, since over-bathing dries the skin. Check ears, nails and teeth regularly, and see a vet if you notice redness, odour, scabs, hair loss or constant scratching.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-005",
@@ -204,7 +214,8 @@
   "answer": "Brushing with pet-safe toothpaste (never human toothpaste) several times a week is the most effective home care. Dental chews can help but do not replace brushing. Persistent bad breath, red or bleeding gums, drooling or reluctance to chew should be checked by a vet.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-006",
@@ -226,7 +237,8 @@
   "answer": "Regular preventive care usually includes up-to-date vaccinations, routine flea and tick control, deworming on a schedule your vet recommends, dental care, weight management and a yearly health check (more often for seniors). Use only products made for your pet's species - some dog flea products are toxic to cats.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-007",
@@ -246,7 +258,8 @@
   "answer": "Look for fleas or flea dirt, redness, scabs, hair loss, sore ears, or a recent change in food or shampoo. Note where and how often your pet scratches. Itching that lasts more than a few days, breaks the skin, or comes with smell or discharge should be seen by a vet, because several different causes look alike. Avoid applying human creams.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-008",
@@ -265,7 +278,8 @@
   "answer": "Write down when the problem started, what has changed (appetite, water, energy, stool, urine), any foods or objects your pet may have eaten, current medicines and vaccination dates. Take clear photos or short videos of the problem, and bring any previous records. You can book a check-in on PawLife's Consult page.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-009",
@@ -283,7 +297,8 @@
   "answer": "Seek a vet immediately for difficulty breathing, collapse, seizures, severe or uncontrolled bleeding, suspected poisoning, inability to urinate, a hard swollen belly with retching, pale or blue gums, heatstroke or major trauma. Do not wait to see if it improves.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-010",
@@ -300,7 +315,8 @@
   "answer": "Make sure fresh water is available and note how often it happens, its colour, any blood or mucus, and whether your pet is still eating and bright. See a vet if it lasts more than 24-48 hours, contains blood, comes with vomiting or lethargy, or if your pet is a puppy, kitten or senior.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-011",
@@ -322,7 +338,8 @@
   "answer": "PawLife lets you keep pet profiles, book a vet check-in on the Consult page, post or respond to blood-donor requests on the Donate page, shop for pet supplies, and try Image Screening, which gives a cautious visual check of a photo. None of the AI tools replace a veterinarian.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-004",
@@ -338,7 +355,8 @@
   "answer": "Young puppies usually do best on three to four small meals a day, moving to two meals a day as they approach adulthood. Use a food labelled for puppies or growth, follow the pack guide for the expected adult weight, and ask your vet to check growth, especially for large breeds.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-005",
@@ -354,7 +372,8 @@
   "answer": "Needs vary by breed, age and health. Most adult dogs benefit from at least one or two walks daily plus play, while puppies need shorter, more frequent sessions to protect growing joints. Reduce activity in hot weather and ask your vet before intense exercise for seniors or dogs with joint or heart problems.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-006",
@@ -370,7 +389,8 @@
   "answer": "Barking can come from boredom, fear, attention seeking, territorial behaviour or separation distress. Increase exercise and mental games, avoid rewarding barking with attention, and reward calm behaviour. If it started suddenly or seems linked to pain or anxiety, speak to a vet or qualified trainer.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-007",
@@ -386,7 +406,8 @@
   "answer": "Signs include howling, destruction, toileting indoors or drooling when you leave. Practise short, calm departures, provide chew toys and exercise before leaving, and avoid punishment. Severe cases need help from a vet or certified behaviourist, who may rule out medical causes.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-008",
@@ -403,7 +424,8 @@
   "answer": "Take your puppy out after waking, eating, playing and every couple of hours. Use the same spot, reward immediately after they go outside, and clean indoor accidents with an enzymatic cleaner. Never punish accidents. If an adult dog suddenly starts having accidents, check with a vet.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-009",
@@ -418,7 +440,8 @@
   "answer": "A crate can be a safe resting space when introduced gradually with treats and positive experiences. Never use it as punishment, do not leave dogs crated for long periods, and make sure it is big enough to stand, turn and lie down comfortably.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-010",
@@ -434,7 +457,8 @@
   "answer": "Stop walking when the lead tightens and move on when it slackens, rewarding walking beside you. Short, frequent training sessions work best. A well-fitted harness can reduce neck strain. Consistency matters more than equipment.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-011",
@@ -451,7 +475,8 @@
   "answer": "Provide shade and fresh water, walk in the cool of morning or evening, and never leave a dog in a parked car. Flat-faced breeds, seniors and overweight dogs are at higher risk. Heavy panting, drooling, weakness or collapse in heat is an emergency: move to shade, wet with cool (not ice-cold) water and go to a vet immediately.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-012",
@@ -468,7 +493,8 @@
   "answer": "You should be able to feel the ribs under a thin fat layer and see a waist from above. Measure meals, limit treats, and increase walks gradually. Ask your vet to set a target weight and a feeding plan, since sudden diets can be unsafe.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-013",
@@ -485,7 +511,8 @@
   "answer": "Rest your dog and check the paw for thorns, cuts or swelling. Mild limping that clears within a day may be a strain, but see a vet if it lasts more than 24 to 48 hours, the leg is swollen, hot or held up, or your dog cries in pain. Do not give human painkillers.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-014",
@@ -501,7 +528,8 @@
   "answer": "Occasional coughs can come from irritation, but a persistent or honking cough may be kennel cough, a heart problem or another illness. Keep your dog calm and away from other dogs, and book a vet visit, urgently if there is laboured breathing, blue gums or collapse.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-015",
@@ -518,7 +546,8 @@
   "answer": "Check paws after walks for cuts, thorns, cracks or redness, keep nails trimmed and avoid hot pavements and salted or icy roads. Constant paw licking can signal allergy, infection or pain, so see a vet if it continues.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-016",
@@ -534,7 +563,8 @@
   "answer": "Use dog nail clippers and trim small amounts, avoiding the pink quick inside the nail. Reward calm behaviour and go slowly. If you are unsure, a groomer or vet nurse can show you. Bleeding that does not stop needs vet attention.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-017",
@@ -551,7 +581,8 @@
   "answer": "Look at your dog's ears weekly. A little wax is normal, but redness, odour, discharge, head shaking or scratching suggests infection or mites and needs a vet. Do not put drops or cleaners into painful ears or use cotton buds deep inside.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-018",
@@ -566,7 +597,8 @@
   "answer": "Most often it comes from plaque and gum disease. Brush teeth with dog toothpaste, offer vet-approved dental chews and book a dental check. Sweet or unusual smelling breath, or breath with appetite loss, can point to other illness and should be checked sooner.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-019",
@@ -583,7 +615,8 @@
   "answer": "Book vet checks at least twice a year, watch weight, mobility, thirst, appetite and behaviour, provide soft bedding and gentle regular exercise, and use ramps or non-slip floors where needed. New confusion, stiffness or increased drinking should be reported to a vet.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-020",
@@ -601,7 +634,8 @@
   "answer": "Low energy for a day after hard exercise can be normal, but lethargy lasting more than a day, or with loss of appetite, vomiting, fever or pain, needs a vet. Puppies and seniors can worsen quickly, so act sooner for them.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-021",
@@ -617,7 +651,8 @@
   "answer": "Sudden increased thirst can be linked to diabetes, kidney or liver disease, infections and some medicines. Do not restrict water, note how much your dog drinks and urinates, and book a vet visit within a day or two.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-022",
@@ -633,7 +668,8 @@
   "answer": "Check your dog after walks, especially around ears, neck, armpits and between toes. Remove ticks with a tick hook or fine tweezers close to the skin, pulling straight out, then clean the area. Ask your vet about a suitable tick preventive and watch for fever, lethargy or lost appetite in the following weeks.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-023",
@@ -649,7 +685,8 @@
   "answer": "Fleas need treating on the pet and in the home. Use a flea product recommended by your vet, wash bedding hot, vacuum often and treat all pets in the household. Never use dog flea products on cats, as some are toxic to cats.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-024",
@@ -666,7 +703,8 @@
   "answer": "Puppies are usually dewormed frequently from a young age, and adults regularly according to risk and vet advice. Ask your vet to recommend a schedule and product for your dog's weight. Worms in stool or vomit, a pot belly or scooting should be reported.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-025",
@@ -682,7 +720,8 @@
   "answer": "Adult dogs usually need regular boosters for core diseases and rabies where applicable, with the schedule set by your vet and local rules. Keep a vaccination record and bring it to every visit.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-026",
@@ -699,7 +738,8 @@
   "answer": "The best timing depends on breed, size, health and your goals, so discuss it with your vet. Benefits can include preventing unwanted litters and some health problems, while timing in large breeds is often debated.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-027",
@@ -715,7 +755,8 @@
   "answer": "A small streak of blood with otherwise normal behaviour can come from colitis or irritation, but bloody diarrhoea can become serious quickly, especially in puppies. See a vet the same day if there is a lot of blood, black tarry stool, vomiting or lethargy.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-028",
@@ -731,7 +772,8 @@
   "answer": "Chewing is normal during teething, usually until about six months. Offer safe chew toys, supervise, puppy-proof the home and redirect biting to toys. Avoid hard bones or antlers that can break teeth.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-029",
@@ -748,7 +790,8 @@
   "answer": "Gently expose your puppy to new people, sounds, surfaces and calm, vaccinated dogs in a positive way, especially before about 14 to 16 weeks. Keep experiences short and rewarding and never force a frightened puppy.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-030",
@@ -765,7 +808,8 @@
   "answer": "Use a secure crate or a crash-tested harness, take breaks for water and toilet, never leave your dog in a hot car and carry vaccination records. For flights or borders, check airline and country rules with your vet well in advance.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "cat-004",
@@ -781,7 +825,8 @@
   "answer": "Kittens usually need three to four small meals a day of a complete kitten food, moving to two meals as they mature. Always provide fresh water and ask your vet if growth or appetite seems off.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "cat-005",
@@ -798,7 +843,8 @@
   "answer": "Causes include urinary problems, stress, dirty trays or a change of litter. Keep trays clean, provide one more tray than the number of cats, and see a vet promptly because bladder problems are common. A male cat straining with little or no urine is an emergency.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "cat-006",
@@ -814,7 +860,8 @@
   "answer": "Scratching is natural. Offer sturdy tall scratching posts near where they sleep or scratch, reward use, and make furniture less appealing. Avoid punishment, and do not declaw.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "cat-007",
@@ -830,7 +877,8 @@
   "answer": "Occasional hairballs are normal. Brush regularly, especially long-haired cats, and ask your vet about diet. See a vet if hairballs are frequent, your cat retches without producing anything, or has appetite loss or constipation.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "cat-008",
@@ -847,7 +895,8 @@
   "answer": "Cats hide when stressed, frightened or unwell. If the change is sudden or comes with reduced eating, drinking or litter changes, book a vet visit. Provide quiet hiding places and keep routines steady.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "cat-009",
@@ -863,7 +912,8 @@
   "answer": "Increased thirst and urination in cats can signal kidney disease, diabetes or hyperthyroidism, especially in older cats. Book a vet check soon and do not restrict water.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "cat-010",
@@ -880,7 +930,8 @@
   "answer": "Mild sneezing may pass, but persistent sneezing, eye or nose discharge, fever or loss of appetite can be cat flu or another infection. Keep your cat warm, gently wipe the face and see a vet, sooner for kittens and seniors.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "cat-011",
@@ -896,7 +947,8 @@
   "answer": "Adult cats usually need regular boosters for core diseases, plus others based on lifestyle, with the schedule decided by your vet. Indoor cats still benefit from core vaccines.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "cat-012",
@@ -912,7 +964,8 @@
   "answer": "Use cat-specific flea and worm treatments recommended by your vet on a regular schedule. Never use dog products on cats, as some ingredients (such as permethrin) can be dangerous.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "cat-013",
@@ -928,7 +981,8 @@
   "answer": "Lilies are extremely toxic to cats, even pollen or vase water. Other plants such as sago palm and some bulbs are also dangerous. Remove them, and if your cat chews a suspected plant contact a vet at once.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "cat-014",
@@ -944,7 +998,8 @@
   "answer": "You should feel ribs under a light fat layer and see a waist from above. Measure food, use puzzle feeders, play daily and ask your vet before changing diet, since rapid weight loss in cats can be dangerous.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "cat-015",
@@ -960,7 +1015,8 @@
   "answer": "Brush short-haired cats weekly and long-haired cats daily, trim nail tips with cat clippers avoiding the quick, and reward calm handling. Matted fur or a sudden coat change should be checked by a vet.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "cat-016",
@@ -977,7 +1033,8 @@
   "answer": "Have vet checks twice a year, watch weight, drinking, appetite, mobility and litter habits, offer low-sided trays and easy access to beds. Changes in behaviour often signal illness in older cats.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "cat-017",
@@ -993,7 +1050,8 @@
   "answer": "Straining can be constipation or urinary blockage. If your cat is straining and passing little or no urine, this is an emergency. Otherwise see a vet within 24 hours, especially if there is vomiting or lethargy.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "cat-018",
@@ -1009,7 +1067,8 @@
   "answer": "Introduce slowly: keep the newcomer in a separate room, swap bedding to share scents, then allow short supervised meetings with treats. Provide separate food, water and trays. Persistent fighting needs advice from a vet or behaviourist.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "cat-019",
@@ -1025,7 +1084,8 @@
   "answer": "Many vets neuter cats from around four to six months, but timing varies, so ask your vet. Neutering prevents unwanted litters and reduces roaming and spraying.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "cat-020",
@@ -1041,7 +1101,8 @@
   "answer": "Squinting, redness, cloudiness or discharge can come from infection, injury or flu. Eye problems can worsen quickly, so see a vet the same day if the eye is held shut, cloudy or injured.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-012",
@@ -1062,7 +1123,8 @@
   "answer": "Avoid chocolate, grapes and raisins, onions, garlic, xylitol sweetener, macadamia nuts, alcohol, caffeine, cooked bones and very fatty scraps. If your pet eats one of these, contact a vet or poison helpline immediately, even if they seem fine.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-013",
@@ -1078,7 +1140,8 @@
   "answer": "Yes. A microchip gives a permanent ID if your pet is lost. Keep your contact details up to date with the registry and add an ID tag on the collar.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-014",
@@ -1094,7 +1157,8 @@
   "answer": "Search nearby, call and shake a treat bag, check hiding spots, and contact local vets, shelters and the microchip registry. Post a clear photo locally and on community pages, and leave familiar items outside for cats.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-015",
@@ -1110,7 +1174,8 @@
   "answer": "Consider pet insurance or a savings fund, keep up preventive care, which is cheaper than treating illness, and ask your clinic for estimates before treatments.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-016",
@@ -1125,7 +1190,8 @@
   "answer": "Include gauze, self-adhesive bandage, saline, blunt scissors, tweezers or a tick hook, a digital thermometer, towels, your vet's and an emergency clinic's numbers, and your pet's records. First aid is only a first step, so go to a vet.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-017",
@@ -1143,7 +1209,8 @@
   "answer": "Rinse gently with clean water or saline, press with clean gauze to control bleeding and stop your pet licking it. Do not use human creams or antiseptics unless a vet advises. See a vet for deep, bleeding, bitten or swollen wounds, or any wound that is not improving.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-018",
@@ -1161,7 +1228,8 @@
   "answer": "Not all lumps are dangerous, but you cannot tell by touch. Note its size, location and changes, and book a vet visit to have it checked, sooner if it grows quickly, bleeds or is painful.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-019",
@@ -1177,7 +1245,8 @@
   "answer": "Both together can cause dehydration quickly, especially in puppies, kittens and small pets. Offer small amounts of water, avoid new foods, and see a vet the same day if it continues, there is blood, lethargy or your pet cannot keep water down.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-020",
@@ -1193,7 +1262,8 @@
   "answer": "Signs include dry or tacky gums, sunken eyes, lethargy and skin that is slow to spring back when gently lifted. Dehydration with vomiting or diarrhoea needs prompt veterinary care.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-021",
@@ -1209,7 +1279,8 @@
   "answer": "Normal temperature in dogs and cats is roughly 38 to 39 degrees Celsius, taken rectally with a pet thermometer. Ears or nose are not reliable. A temperature above 39.5 or below 37.5, or a fever with other signs, needs a vet.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-022",
@@ -1226,7 +1297,8 @@
   "answer": "Itching, sneezing, ear problems, paw licking or recurrent skin infections may suggest allergies to food, fleas or the environment. A vet can help identify triggers. Facial swelling, hives or breathing difficulty after a sting or new food is an emergency.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-023",
@@ -1243,7 +1315,8 @@
   "answer": "Eye problems can worsen fast. Keep your pet from rubbing, gently wipe discharge with clean damp cotton, and see a vet the same day for cloudiness, squinting, injury or swelling. Do not use human eye drops without advice.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-024",
@@ -1258,7 +1331,8 @@
   "answer": "No. Temperatures inside a parked car can become deadly within minutes, even with windows open. Take your pet with you or leave them at home.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-025",
@@ -1276,7 +1350,8 @@
   "answer": "Book a vet check early to confirm pregnancy, plan nutrition and prepare a quiet nesting space. Call your vet if labour is prolonged, there is green or bloody discharge before a birth, or your pet seems distressed.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-026",
@@ -1293,7 +1368,8 @@
   "answer": "No. Many human medicines are toxic to pets, and doses depend on species, weight and health. Only give medicines your vet has prescribed, and contact a vet or poison helpline if your pet has swallowed something.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-027",
@@ -1310,7 +1386,8 @@
   "answer": "Sudden behaviour changes such as aggression, hiding or restlessness can be a sign of pain or illness. Book a vet check first, then consider stress, routine changes or training.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-028",
@@ -1327,7 +1404,8 @@
   "answer": "Provide a quiet den-like space, close curtains, play background sound and stay calm. Do not punish fear. Speak to a vet about long-term desensitisation or calming options well before known events.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-029",
@@ -1343,7 +1421,8 @@
   "answer": "Get food, bowls, bedding, litter or a lead and collar, pet-proof the home, book a vet check for vaccines, microchipping and parasite control, and introduce them gradually to the household.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-030",
@@ -1358,7 +1437,8 @@
   "answer": "Always provide fresh water. As a rough guide dogs drink about 50 ml per kg of body weight a day, though it varies with food, weather and activity. Large changes in drinking should be reported to a vet.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-031",
@@ -1375,7 +1455,8 @@
   "answer": "Bad breath, drooling, red or bleeding gums, dropping food, pawing at the mouth or reluctance to chew suggest dental pain. Book a vet dental check.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-032",
@@ -1392,7 +1473,8 @@
   "answer": "Add your pet's profile with a vet-recorded blood type and mark it cleared by a veterinarian to be considered as a donor. Open the Donate page to post or answer blood requests. Matches are preliminary; a veterinarian must confirm fitness and compatibility.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-033",
@@ -1409,7 +1491,8 @@
   "answer": "Open Consult from the menu, choose a veterinarian and a time, and confirm the booking. For emergencies, go to a clinic instead of waiting for an online slot.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-034",
@@ -1428,7 +1511,8 @@
   "answer": "You earn paw points when a blood donation you offered is confirmed. At checkout you can redeem points for up to 20 percent off your cart in the PawLife shop.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-035",
@@ -1445,7 +1529,8 @@
   "answer": "Open Image screening, choose your pet and upload a clear, well-lit photo of the area. The app gives a cautious visual screening result and next steps. It is not a diagnosis, so see a vet if you are worried.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-036",
@@ -1461,7 +1546,8 @@
   "answer": "Some illnesses spread between pets. Keep the sick pet apart, use separate bowls and bedding, wash your hands and ask your vet whether the illness is contagious.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-037",
@@ -1478,7 +1564,8 @@
   "answer": "Rotate toys, use puzzle feeders, play short daily sessions, hide treats, and give climbing or sniffing opportunities. Enrichment reduces boredom behaviours.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "both-038",
@@ -1494,7 +1581,8 @@
   "answer": "Most dogs need a bath only every few weeks to months with pet-safe shampoo, and cats rarely need one. Overbathing dries the skin. Never use human shampoo, and ask your vet for skin conditions.",
   "source": "Draft - add citation (e.g. WSAVA / AAHA / vet college guidance) before submission",
   "reviewed_on": null,
-  "reviewer": "Pending veterinary review"
+  "reviewer": "Pending veterinary review",
+  "priority": 1
  },
  {
   "id": "dog-h001",
@@ -1513,7 +1601,8 @@
   "answer": "Head shaking, ear scratching, a bad smell from the ear, brown or yellow discharge, or redness inside the ear are common signs of an ear infection (otitis). Dogs with floppy ears (Cocker Spaniels, Basset Hounds) and swimmers are especially prone. Do not put anything inside the ear without vet advice. See a vet promptly — untreated infections can become chronic or spread to the middle/inner ear. The vet will check for bacteria, yeast, or ear mites and prescribe appropriate ear drops.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "dog-h002",
@@ -1531,7 +1620,8 @@
   "answer": "Pancreatitis (inflammation of the pancreas) in dogs often follows a fatty meal, table scraps, or bin raids. Signs: vomiting, reluctance to eat, hunched posture, painful abdomen, lethargy. Mild cases need supportive care (rest, bland diet, fluids); severe pancreatitis requires hospitalisation. Withhold food for 12–24 hours and contact your vet the same day — pancreatitis can be life-threatening if severe. Prevention: no fatty food or scraps, especially for breeds like Schnauzers and Cocker Spaniels that are predisposed.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "dog-h003",
@@ -1550,7 +1640,8 @@
   "answer": "Sudden lameness in a rear leg in a medium-to-large dog (especially overweight dogs) commonly involves the cranial cruciate ligament (CCL) — the equivalent of the human ACL. The dog may hold the leg up or toe-touch only. Rest immediately, limit movement, and see a vet within 24–48 hours. Diagnosis is by physical exam and X-ray. Many cases need surgical repair (TPLO or TTA); small dogs may manage with strict rest and physiotherapy. Without treatment, the joint deteriorates and the other leg is at higher risk.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "dog-h004",
@@ -1569,7 +1660,8 @@
   "answer": "THIS IS AN EMERGENCY. Gastric dilatation-volvulus (GDV or bloat) — a swollen, tight belly with unproductive retching, drooling, and distress — is life-threatening and can kill within hours. Go to an emergency vet NOW. Do not wait to see if it improves. Large, deep-chested breeds (Great Danes, German Shepherds, Standard Poodles) are most at risk. Prevention: avoid one large meal daily (feed 2–3 smaller meals), use a slow-feeder bowl, avoid vigorous exercise for 1 hour after eating.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "dog-h005",
@@ -1588,7 +1680,8 @@
   "answer": "Excessive thirst, frequent urination, increased appetite, weight loss, and later cloudy eyes (cataracts) are classic signs of diabetes mellitus in dogs. It is diagnosed by blood and urine tests. Most dogs with diabetes need daily insulin injections and a consistent feeding schedule. With good management, diabetic dogs live normal lives. See your vet promptly if you notice these signs. Do not change diet or give any supplements without vet guidance when diabetes is suspected.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "dog-h006",
@@ -1608,7 +1701,8 @@
   "answer": "During a seizure: stay calm, do not hold the dog down or put your hand near its mouth, move furniture away to prevent injury, time the seizure, dim lights and reduce noise. Most seizures last under 2 minutes. After: the dog may be confused and wobbly (post-ictal phase) — keep it calm and quiet. Call your vet as soon as the dog is stable. Go to an emergency vet immediately if: the seizure lasts more than 5 minutes, there are multiple seizures in 24 hours, or the dog is very slow to recover. First seizures always need a vet work-up. Epilepsy is manageable with daily medication once diagnosed.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "dog-h007",
@@ -1626,7 +1720,8 @@
   "answer": "Scooting, licking at the base of the tail, and a distinctive fishy odour usually mean the anal glands (small sacs either side of the anus) need emptying. Full or impacted anal glands are uncomfortable. Some dogs need them expressed every 4–8 weeks — your vet or groomer can do this. If the gland is impacted or infected (swollen, painful lump, discharge), see a vet for treatment. High-fibre diet can help dogs that need frequent expression. Do not try to express them yourself without being shown by a vet.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "dog-h008",
@@ -1645,7 +1740,8 @@
   "answer": "Morning stiffness, reluctance to jump or use stairs, slowing down on walks, and limping that worsens in cold damp weather are typical signs of osteoarthritis in dogs — very common in middle-aged to senior dogs. See your vet: X-rays confirm the diagnosis. Management includes prescription anti-inflammatory medications (NSAIDs — do NOT give human ibuprofen or paracetamol), joint supplements (omega-3, glucosamine), physiotherapy, hydrotherapy, and ramps to avoid jumping. Keep your dog at a healthy weight — even 10% weight loss significantly reduces joint pain. Arthritis is not curable but very manageable.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "dog-h009",
@@ -1663,7 +1759,8 @@
   "answer": "A hot spot (acute moist dermatitis) is a rapidly spreading, painful, wet skin lesion caused by excessive licking, chewing, or scratching — often triggered by allergies, insect bites, poor grooming, or boredom. The dog makes it worse by licking. See a vet: treatment involves clipping the fur around the area, cleaning the wound, stopping the licking (E-collar), and often a short course of antibiotics and anti-inflammatories. Prevent recurrence by addressing the underlying cause — allergies, flea control, regular grooming, and mental stimulation.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "dog-h010",
@@ -1682,7 +1779,8 @@
   "answer": "Kennel cough (infectious tracheobronchitis) causes a characteristic honking or goose-like cough, sometimes with retching white foam, that starts 3–10 days after exposure to infected dogs. Usually caused by Bordetella bronchiseptica plus viruses. Most healthy adult dogs recover in 1–3 weeks with rest. Isolate your dog from other dogs. See a vet if: the cough persists more than 2 weeks, the dog is a puppy, senior, or immunocompromised, there is nasal discharge, reduced appetite, or laboured breathing (which could indicate pneumonia). Vaccination (Bordetella intranasal or injectable) reduces severity. Avoid dog parks and boarding during illness.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "dog-h011",
@@ -1702,7 +1800,8 @@
   "answer": "Canine cognitive dysfunction syndrome (CDS) — similar to Alzheimer's in humans — affects over 50% of dogs over 11 years. Signs include confusion, disorientation, staring into space, changed sleep patterns (awake at night, sleeping all day), house-training accidents, reduced interaction, and apparent memory loss. See your vet to rule out other causes (pain, thyroid, vision loss). Treatment options: prescription medication (selegiline), enrichment, puzzle feeders, regular gentle exercise, and supplements (antioxidants, medium-chain triglycerides). Early diagnosis and mental stimulation can slow progression.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "dog-h012",
@@ -1723,7 +1822,8 @@
   "answer": "Itching, red skin, licking paws, and recurrent ear infections in a dog are hallmarks of allergic skin disease (atopy). The two main types are environmental allergies (pollens, dust mites, mould) and food allergies. Environmental atopy is most common — it usually starts between 1–3 years old and is seasonal or year-round. Food allergies require an 8–12 week strict exclusion diet to diagnose. Treatment options: prescription antihistamines or Apoquel/Cytopoint injections, medicated shampoos, omega-3 supplements, and allergen immunotherapy. See a vet dermatologist for severe cases. Regular flea prevention is essential as flea bites trigger itching in allergic dogs.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "dog-h013",
@@ -1741,7 +1841,8 @@
   "answer": "This is almost certainly reverse sneezing — a harmless spasm where the dog rapidly inhales through the nose making a loud snorting sound. Episodes last seconds to half a minute, then the dog is completely normal. It is caused by irritation of the nasopharynx (allergies, dust, excitement, eating fast, tight collars). No treatment is needed; most dogs outgrow or have fewer episodes with time. You can gently cover the nostrils for 1–2 seconds to help the dog swallow and stop the episode. If episodes are very frequent, long-lasting, or accompanied by nasal discharge, see a vet to rule out nasal polyps or infection.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "dog-h014",
@@ -1762,7 +1863,8 @@
   "answer": "Not all lumps are cancer — lipomas (fatty lumps) are very common and benign — but any new or changing lump should be checked by a vet. Warning signs that need prompt evaluation: lump growing rapidly or changing shape, ulcerated or bleeding lump, hard lump attached to underlying tissue, swollen lymph nodes, unexplained weight loss, persistent lameness, coughing, or pale gums. The vet will do a fine-needle aspirate (quick, minimally invasive) to check the cells. Early detection dramatically improves outcomes. After age 7, run annual vet checks that include a full body palpation.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "dog-h015",
@@ -1780,7 +1882,8 @@
   "answer": "Bright red blood on or in the stool (haematochezia) suggests a problem in the lower bowel (colitis, polyps, anal injury). Black tarry stools (melaena) indicate digested blood from the upper GI tract — more serious. A single small streak of red blood with an otherwise bright, active dog eating normally is often not an emergency (may be from straining). But see a vet the same day if: blood is in large amounts, the dog is lethargic or not eating, vomiting alongside bloody stools, the dog is a puppy, or stools are black and tarry. Take a fresh stool sample to the appointment.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "cat-h001",
@@ -1800,7 +1903,8 @@
   "answer": "Chronic kidney disease (CKD) is the most common serious illness in cats over 7 years old. Signs include increased thirst and urination, weight loss, reduced appetite, vomiting, bad breath (ammonia smell), and a dull coat. CKD is diagnosed with blood and urine tests. It is not curable, but with the right diet (low-phosphorus prescription kidney food), phosphate binders, fluids, and regular monitoring, many cats live comfortably for years after diagnosis. If your cat shows these signs, have it tested soon — early-stage CKD responds better to management. Annual blood tests are recommended for cats over 7.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "cat-h002",
@@ -1819,7 +1923,8 @@
   "answer": "Weight loss despite a ravenous appetite, restlessness, increased vocalization, vomiting, diarrhoea, and a fast heart rate in a middle-aged or older cat strongly suggest hyperthyroidism — the most common hormonal disease in cats over 10. It is caused by a benign thyroid tumour overproducing thyroid hormone. Diagnosis is by a simple blood test. Treatment options include daily medication (methimazole), radioactive iodine (curative), or surgery. With treatment, most cats do very well. Untreated, hyperthyroidism leads to heart disease and kidney problems. See your vet soon if you notice these signs.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "cat-h003",
@@ -1840,7 +1945,8 @@
   "answer": "A male cat repeatedly visiting the litter box, straining, crying in pain, or passing only drops of urine (or none) is a MEDICAL EMERGENCY. A urinary blockage can kill within 24–48 hours. Go to an emergency vet immediately. Female cats with straining and blood in urine are less likely to be fully blocked but still need same-day vet attention. Feline Lower Urinary Tract Disease (FLUTD) covers cystitis, crystals, blockages, and stress-related inflammation. Prevention: wet food diet, fresh water fountains, reduce stress (more litter trays, less conflict with other cats), and prescription urinary food if recommended by your vet.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "cat-h004",
@@ -1859,7 +1965,8 @@
   "answer": "Excessive thirst, increased urination, weight loss, increased appetite, and weakness or a plantigrade stance (walking on the whole back foot rather than on the toes) are signs of feline diabetes mellitus. Overweight male cats are most at risk. Diagnosis is by blood and urine glucose tests. Treatment involves daily insulin injections and a low-carbohydrate, high-protein diet (often wet food). The good news: cats that are caught early and managed well sometimes go into diabetic remission and no longer need insulin. See your vet promptly — do not delay.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "cat-h005",
@@ -1878,7 +1985,8 @@
   "answer": "The characteristic crouch-and-neck-extend posture during breathing difficulty in a cat strongly suggests feline asthma. Asthma causes airway spasm and mucus build-up, often triggered by dust, smoke, aerosols, or pollen. During an episode: keep the cat calm and quiet, reduce any irritants, and go to the vet urgently — severe attacks are life-threatening. Treatment is with corticosteroids (oral, injectable, or inhaler) and bronchodilators. Use low-dust litter, avoid aerosol products, and do not smoke around your cat. Many asthmatic cats are well-controlled on inhaled medication via a specially designed spacer and mask.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "cat-h006",
@@ -1897,7 +2005,8 @@
   "answer": "Drooling, pawing at the mouth, dropping food, bad breath, or suddenly preferring wet food over dry all suggest dental pain — very common in cats over 3 years old. Feline dental disease includes gingivitis, periodontitis, and feline resorptive lesions (FRL) — extremely painful lesions at the gum line. See your vet: a dental exam under anaesthetic allows proper assessment and treatment (scaling, extraction of diseased teeth). After treatment, most cats eat better and become more active. At-home dental care: daily tooth brushing with cat-safe toothpaste or dental water additives approved by your vet.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "cat-h007",
@@ -1916,7 +2025,8 @@
   "answer": "Crusty discharge, squinting, redness, and watery or goopy eyes in a cat are usually caused by a herpesvirus (FHV-1) or chlamydia infection — both part of cat flu. Cats that had cat flu as kittens can have flare-ups during stress. Treatment: vet-prescribed eye drops or ointment (chloramphenicol or antiviral). Never use human eye drops or old prescription drops without vet guidance. Lysine supplements may reduce herpesvirus reactivation. Isolate from other cats during active infection. See a vet the same day if: the eye is very cloudy, the cat has a third eyelid showing across the eye, or is in obvious pain.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "cat-h008",
@@ -1934,7 +2044,8 @@
   "answer": "Loud night-time yowling, confusion, disorientation, staring into space, changed litter habits, and reduced interaction in a senior cat (10+ years) are signs of feline cognitive dysfunction syndrome (FCDS) — the cat equivalent of dementia. It is more common than many owners realise. See your vet first to rule out pain, hyperthyroidism, hypertension (high blood pressure), or hearing loss — all common in older cats and all treatable. If cognitive dysfunction is confirmed, management includes enrichment (puzzle feeders, gentle play), night lights, regular routine, and supplements (antioxidants, SAMe, omega-3). Some cats respond to medication.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "cat-h009",
@@ -1953,7 +2064,8 @@
   "answer": "Ringworm (not a worm — it is a fungal infection called dermatophytosis) causes circular, hairless, scaly patches most often on the head, ears, and limbs. It is highly contagious to other animals and to people. Suspect ringworm if: a kitten or cat in a multi-cat household has bald patches, or a family member develops a round itchy rash after contact with the cat. See your vet: diagnosis by Wood's lamp, microscopy, or fungal culture. Treatment involves antifungal medication (oral and shampoo), thorough cleaning of the home, and treating all in-contact pets. Treatment takes 4–8 weeks. Wash hands after handling.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "cat-h010",
@@ -1971,7 +2083,8 @@
   "answer": "Signs that need prompt vet evaluation in cats include: unexplained, progressive weight loss; a lump or bump that grows or changes; non-healing sores; unusual bleeding or discharge; persistent vomiting or diarrhoea; difficulty eating or swallowing; persistent lameness; and laboured breathing. Intestinal lymphoma is the most common cancer in cats and causes chronic vomiting, diarrhoea, and weight loss. Diagnosis requires blood tests, ultrasound, and often biopsy. Many feline cancers, including lymphoma, respond well to treatment (chemotherapy, surgery). Annual check-ups from age 7 significantly improve early detection.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-n001",
@@ -1990,7 +2103,8 @@
   "answer": "Raw meat diets (BARF — Biologically Appropriate Raw Food) are increasingly popular, but major veterinary bodies (WSAVA, AVMA, BSAVA) advise caution. Risks include: Salmonella and Campylobacter contamination (risk to pets and owners, especially children and immunocompromised people); nutritional imbalances (especially calcium-phosphorus ratio in homemade raw diets); and bone fragments causing GI puncture or choking. If you choose to feed raw: use commercially prepared, nutritionally complete raw diets; handle hygienically; and have your vet assess your pet's nutritional status regularly. Home-designed raw diets are almost always unbalanced without expert formulation.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-n002",
@@ -2010,7 +2124,8 @@
   "answer": "Omega-3 fatty acids (EPA and DHA from fish oil) have good evidence for reducing skin inflammation, improving coat quality, reducing joint inflammation in arthritic pets, and supporting brain health in seniors. Most commercial pet foods have inadequate omega-3 levels. Fish oil is generally safe, but: use a product specifically dosed for pets (or use the recommended dose based on body weight); avoid cod liver oil (too high in vitamins A and D); store in the fridge once opened. Discuss with your vet before starting any supplement, especially if your pet is on other medications.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-n003",
@@ -2029,7 +2144,8 @@
   "answer": "Antibiotics can disrupt the gut microbiome and cause diarrhoea. A pet-specific probiotic (such as Fortiflora, Proviable, Protexin) during and for 1–2 weeks after antibiotic treatment can help restore normal gut flora and reduce antibiotic-associated diarrhoea. Human probiotics are not ideal (different bacterial strains). Do not give probiotics alongside an antibiotic dose — space them by at least 2 hours. For ongoing digestive sensitivity, probiotics can help as a daily supplement; discuss with your vet which product suits your pet's specific issue.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-n004",
@@ -2048,7 +2164,8 @@
   "answer": "Glucosamine and chondroitin are the most widely used joint supplements for pets. Evidence is modest but positive — they provide building blocks for cartilage repair and have anti-inflammatory properties. They work best as long-term preventive or early-disease supplements and take 4–8 weeks to show effect. Use a reputable brand formulated for pets with certified amounts (such as Cosequin, Synoquin, YuMOVE). They are very safe and rarely cause side effects. For moderate-to-severe arthritis, they supplement (but do not replace) prescription NSAIDs. Combining with omega-3 supplements can enhance benefit. Discuss dosing with your vet.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-n005",
@@ -2068,7 +2185,8 @@
   "answer": "Safe as occasional treats for dogs: carrots, apple (no seeds/core), blueberries, watermelon (no seeds/rind), cucumber, cooked plain chicken, cooked eggs, plain cooked salmon, cooked sweet potato, plain peanut butter (no xylitol). Safe for cats (in small amounts): cooked plain chicken, fish, shrimp, cooked egg. Avoid: grapes, raisins, onions, garlic, chocolate, macadamia nuts, xylitol (sweetener), avocado, alcohol, caffeine, raw dough. Treats should make up no more than 10% of daily calorie intake to avoid weight gain and nutritional imbalance.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "dog-n001",
@@ -2087,7 +2205,8 @@
   "answer": "Start by getting your vet to do a body condition score and confirm how much weight needs to be lost. As a rule, reduce daily food amount by 20–25% from maintenance, or switch to a prescription weight-loss diet (higher protein, lower calorie, higher fibre — helps the dog feel full). Measure food precisely — a few extra kibbles daily adds up. Reduce treats (replace with carrot sticks or approved low-calorie treats). Increase daily exercise gradually. Weigh your dog monthly. Target 1–2% body weight loss per week — faster can cause muscle loss. Avoid human weight-loss foods. Never starve a dog.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "cat-n001",
@@ -2106,7 +2225,8 @@
   "answer": "Both have merits, but wet food has significant advantages for cats: cats evolved as desert animals with low thirst drive and naturally get most water from prey; wet food provides hydration, reducing risk of urinary problems and kidney disease (the two most common cat illnesses). Dry food is more convenient and helps some cats' teeth, but most cats don't drink enough water to compensate for the low moisture content. Vets generally recommend feeding at least 50% wet food, especially for cats prone to urinary issues. If feeding dry, provide multiple fresh water sources — a drinking fountain is effective. Avoid fish-flavoured food as the main diet (linked to thiamine deficiency).",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-m001",
@@ -2124,7 +2244,8 @@
   "answer": "Method 1 — Hide in food: Use a small amount of a strong-smelling treat (Dreamies, Churu, tiny bit of cooked chicken) or a pill pocket/treat pocket. Give the treat without the pill first, then with pill, then one more plain treat. Method 2 — Manual: Tilt the cat's head back, open the mouth by pressing the cheeks gently, place the pill as far back on the tongue as possible, close the mouth, blow gently on the nose or stroke the throat to encourage swallowing. Follow immediately with a syringe of water (1–3 ml) to help the pill pass — dry-pilling can cause oesophageal ulcers in cats. Method 3 — Pill gun/pill popper: pushes the pill to the back of the throat safely. Ask your vet about liquid or transdermal formulations if all else fails.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-m002",
@@ -2142,7 +2263,8 @@
   "answer": "Most dogs: simply hide the pill in a small amount of peanut butter (check no xylitol), cream cheese, cooked meat, pill pockets, or a small piece of bread. The 'treat sandwich' works well: give a plain treat, then the treat with pill, then immediately a plain treat — the dog swallows quickly to get the third treat. For dogs that eat around the pill: crush the tablet and mix into a small amount of wet food (check with your vet first — some tablets must not be crushed, e.g., slow-release or enteric-coated). Manual dosing: tilt head back, open mouth, place pill on the back of the tongue, hold muzzle closed briefly, stroke throat or blow on nose. Never force a pill without guidance.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-m003",
@@ -2161,7 +2283,8 @@
   "answer": "The cone (Elizabethan collar) prevents licking and chewing wounds or stitches — vital for healing. Alternatives: soft fabric e-collars (more comfortable, but check the wound is truly protected), inflatable donut collars (good for body wounds, less good for paws or face), recovery suits/bodysuits (excellent for abdominal surgeries). Tips: feed by raising the bowl, shorten walks and use a lead at all times, monitor the wound daily for signs of infection (redness, discharge, swelling, smell). Do NOT remove the collar for 'just a minute' — dogs and cats can undo stitches in seconds. Keep it on for the full period your vet recommends (usually 10–14 days).",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-m004",
@@ -2181,7 +2304,8 @@
   "answer": "Key post-surgery rules:\n• Rest: strict rest in a small, safe space for the duration specified by your vet (usually 5–14 days). No running, jumping, or stairs.\n• Wound check: check twice daily for redness, swelling, discharge, bad smell, or gaping — these need same-day vet attention.\n• E-collar: keep on at all times unless your vet advises differently.\n• Food and water: small amounts of food initially (anaesthetic can cause nausea); offer water freely.\n• Medication: give all prescribed pain relief and antibiotics on schedule.\n• Follow-up: attend the stitches-out appointment (usually 10–14 days).\nCall your vet if your pet: will not eat for more than 24 hours after surgery, seems in significant pain, has persistent vomiting, or the wound opens.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-m005",
@@ -2200,7 +2324,8 @@
   "answer": "Part the fur between the shoulder blades (dogs: at the base of the skull or along the back for large dogs; cats: at the base of the skull where they cannot reach to lick). Apply directly onto the skin, not the fur. Do not bathe or allow swimming for 48 hours after application. For cats: only use products labelled for cats — permethrin-based dog treatments are TOXIC to cats and can be fatal. Apply monthly or as directed. If your pet still has fleas after 24–48 hours, treat the home environment (wash bedding, vacuum, use a household spray) — 95% of fleas live in the environment, not on the pet.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-m006",
@@ -2219,7 +2344,8 @@
   "answer": "Use a tick removal tool (twist-and-pull hook) or fine-tipped tweezers. Grasp the tick as close to the skin as possible. Pull upward steadily — do NOT twist, jerk, or squeeze the body (this can inject bacteria). Do not use Vaseline, nail varnish, or heat — these stress the tick and increase disease transmission risk. After removal: clean the area with antiseptic. Monitor for 3 weeks for signs of Lyme disease (lameness, joint swelling, lethargy, kidney signs in dogs) or other tick-borne diseases. See a vet if the tick head remains embedded, the bite area becomes inflamed, or your pet becomes unwell. Use a monthly tick preventative (collar, spot-on, or tablet) going forward.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "dog-b001",
@@ -2238,7 +2364,8 @@
   "answer": "True separation anxiety is a panic response — not naughtiness — and needs a structured treatment plan. Steps:\n1. Rule out other causes (insufficient exercise, medical problems, attention-seeking).\n2. Desensitisation: practice very short absences (10 seconds, 1 minute, 5 minutes) and gradually build up over weeks, never returning while the dog is distressed.\n3. Create a safe zone: a comfy crate or room with a chew, stuffed Kong, or clothing with your scent.\n4. Exercise before leaving.\n5. Avoid dramatic hellos and goodbyes.\n6. Use a camera to see how your dog actually copes.\nSevere anxiety (panic, non-stop vocalisation, self-injury) often needs medication alongside behaviour therapy — ask your vet for a referral to a qualified behaviourist.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "dog-b002",
@@ -2258,7 +2385,8 @@
   "answer": "Noise phobia is very common in dogs and gets worse without treatment. What helps:\n• Safe den: create a sound-dampening hideout (under stairs, in a crate under blankets) the dog can access freely — do not force it in.\n• Desensitisation CDs/apps: expose to recorded sounds at very low volume, gradually increasing over weeks (start months before firework season).\n• DAP (Dog Appeasing Pheromone) diffuser or collar: start 2 weeks before the event.\n• Adaptil spray on the den.\n• Partial sound blocking: close curtains, put on TV/music.\n• Prescription anti-anxiety medication for severe cases — discuss with your vet before the season.\n• Never punish fear — it makes it worse. Calmly reassure.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "dog-b003",
@@ -2277,7 +2405,8 @@
   "answer": "Occasional paw licking is normal (cleaning), but persistent licking of paws or one body area signals a problem. Common causes: allergies (most common — look for red, stained fur between toes), pain (arthritis, nail problem), infections (bacterial, yeast), anxiety or boredom, or a lick granuloma (thickened skin plaque from long-term licking). Check the area for redness, swelling, discharge, or sores. If licking is focused on one leg or joint, check for a thorn, cut, or swelling. See your vet: treatment depends on cause (antifungals, antibiotics, allergy management, or behaviour modification). Distraction (food puzzles, chews, more exercise) helps anxiety-based licking.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "cat-b001",
@@ -2296,7 +2425,8 @@
   "answer": "Spraying (backing up to vertical surfaces and squirting small amounts of urine) is territorial marking, usually triggered by: not being neutered/spayed, a new cat or animal in the home, neighbourhood cats outside, stress, or conflict between household cats. Steps:\n1. Neuter/spay if not already done — this eliminates spraying in ~90% of intact cats.\n2. Identify and reduce the stressor (block window access, use Feliway Classic diffuser).\n3. Clean marked spots with an enzyme-based cleaner (not ammonia — it smells like urine).\n4. Provide enough litter trays (one per cat plus one extra) in separate rooms.\n5. For multi-cat households with conflict, provide separate feeding, sleeping, and toilet areas.\nSee your vet: in a neutered cat, sudden spraying may indicate a UTI or anxiety needing treatment.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "cat-b002",
@@ -2315,7 +2445,8 @@
   "answer": "Cats are naturally crepuscular (most active at dawn and dusk) but domestic cats can shift to nocturnal if they sleep all day. Practical solutions:\n1. Active play session in the evening (15–20 minutes with a wand or laser toy until the cat is panting slightly) — tired cats sleep.\n2. Feed the main meal just before you go to bed — the post-meal grooming and sleep cycle will follow.\n3. Close the bedroom door (temporarily) so nightly antics don't disrupt you.\n4. Increase daytime enrichment: puzzle feeders, window perches, paper bags to explore.\n5. Never reward night-time attention seeking by getting up — this reinforces the behaviour.\nIn senior cats, sudden night yowling may indicate cognitive dysfunction or hypertension — see your vet if the cat is 10+.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "cat-b003",
@@ -2335,7 +2466,8 @@
   "answer": "Never just bring a new cat home and release it — this almost always leads to fighting and lasting conflict. The correct approach takes 2–4 weeks:\n1. Set up a separate room for the new cat with its own food, water, litter, and bed.\n2. For the first week: let cats smell each other under the door. Swap bedding between rooms daily.\n3. Visual introduction: open the door slightly (baby gate), let them see each other while both are occupied with food or play — keep it positive and brief.\n4. Supervised face-to-face meetings in a neutral space — always have an escape route for both cats.\n5. Full integration once both cats are relaxed. Use Feliway MultiCat diffuser. Some cats take months to fully accept each other — patience is essential.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "dog-b004",
@@ -2354,7 +2486,8 @@
   "answer": "Coprophagia (poo eating) is surprisingly common and usually not a sign of disease. Possible causes: boredom, attention-seeking, nutrient deficiency (rule out with vet check), learned behaviour, or the dog simply finding it appealing (especially cat poo, which is high in protein). Steps:\n1. 'Leave it' training — teach a strong leave-it command and reward.\n2. Walk on a lead and distract before the dog reaches poo.\n3. Keep the garden clear — pick up immediately after toileting.\n4. Cat-proof the litter box (covered box, raised entry, or box in a room the dog can't access).\n5. Add pineapple chunks or courgette to food — said to make faeces taste unpleasant (anecdotal evidence).\n6. Rule out malabsorption or enzyme deficiency with a vet check if the habit is very persistent.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-b001",
@@ -2373,7 +2506,8 @@
   "answer": "Moving is stressful for pets because their territory and familiar smells are gone. For cats: confine to one room initially (with litter, food, bed, and familiar items), gradually expanding access over days to weeks. Keep cats indoors for at least 3–4 weeks before allowing outside. Update microchip address before you move. For dogs: explore the new home and garden with the dog on a lead first, maintain the same feeding and walk schedule from day one — routine is reassuring. For both: keep familiar bedding and toys; avoid bathing them right before — familiar scent is comforting. Feliway (cats) or Adaptil (dogs) diffusers help reduce stress. Update your vet registration and microchip details immediately.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-b002",
@@ -2392,7 +2526,8 @@
   "answer": "Both boarding and pet sitters have pros and cons. Cats generally prefer to stay at home with a pet sitter visiting twice daily — they are territorial and find catteries very stressful. Dogs are more social and may do well in a good-quality home-boarding or kennel, especially if acclimatised with a few short trial stays first. Tips for reducing stress:\n• Pack familiar bedding, a worn T-shirt, and favourite toys.\n• Maintain the same feeding schedule.\n• Choose accommodation that sends updates/photos.\n• For catteries: book well in advance; check vaccination requirements (usually up-to-date flea treatment and vaccinations required).\n• Ask your vet about short-term anti-anxiety medication for very anxious pets.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-b003",
@@ -2411,7 +2546,8 @@
   "answer": "A basic home pet first aid kit should include:\n• Tick removal tool\n• Sterile saline or clean water (wound rinsing)\n• Non-stick wound dressings and bandages\n• Veterinary crepe/cohesive bandage\n• Medical tape\n• Round-tipped scissors and tweezers\n• Disposable gloves\n• Digital rectal thermometer (normal: dog 38–39.2°C, cat 38–39.2°C)\n• Muzzle or fabric strip (injured animals may bite)\n• Torch\n• Your vet's number and nearest emergency vet number\n• Spare E-collar\nDo NOT include human medications (paracetamol, ibuprofen, aspirin — all toxic to pets). Know your nearest 24-hour vet before an emergency happens.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-p001",
@@ -2432,7 +2568,8 @@
   "answer": "For dogs: short-coated, small, or elderly dogs need a waterproof coat for cold walks. After walks in snow or on gritted paths, wipe paws to remove salt and grit (paw-safe balm helps protect). Never leave dogs in a cold car. Watch for hypothermia signs: shivering, lethargy, stumbling, pale gums — bring indoors immediately and warm gradually with blankets; call a vet. For outdoor cats: provide access to shelter and a warm bed, especially at night. Check under car bonnets — cats shelter in warm engine bays. Keep cats indoors during heavy snow/ice. Fresh water outdoors freezes — check and refresh frequently. Senior pets and those with arthritis feel cold more and need extra warmth.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-p002",
@@ -2453,7 +2590,8 @@
   "answer": "Dogs: exercise in the early morning or evening, never midday. Never leave a dog in a car even with windows cracked — temperature can reach 60°C in 10 minutes. Provide shade and fresh cold water at all times. Use cooling mats and paddling pools. Know heatstroke signs: excessive panting, drooling, red gums, staggering, collapse. First aid: move to shade, pour cool (not ice cold) water over body, offer small amounts of water, fan, and get to a vet immediately. Flat-faced dogs (Bulldogs, Pugs) are at extreme risk. Cats: cats self-regulate better but can overheat; keep them indoors on very hot days with access to cool tiles and water. Never use a fan as the only cooling — cats don't sweat through skin like humans.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-p003",
@@ -2472,7 +2610,8 @@
   "answer": "A microchip is only useful if the contact details on the register are correct. The chip itself is permanent and does not store your details — the chip number is linked to a database. You need to log in to your registration database (the one you were registered with, e.g., PetLog, Identibase, Microchip Central) and update your address, phone, and email. If you do not know which database, your vet can scan the chip and check. If you have moved or changed number and have not updated the register, your pet cannot be traced back to you if lost. Update immediately after any house move or phone number change.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "dog-p001",
@@ -2493,7 +2632,8 @@
   "answer": "Most dogs enjoy swimming and it is excellent low-impact exercise, especially for arthritic dogs. Safety tips: never leave a dog unsupervised near water; introduce shallow water first; use a dog life jacket for open water or if the dog is a poor swimmer (brachycephalic breeds, heavily muscled breeds like Bulldogs). Rinse thoroughly after swimming — pool chlorine and lake bacteria/algae can cause skin and ear infections. Check for blue-green algae warnings before allowing lake swimming (can be fatal). Dry ears after every swim to prevent otitis. Watch for 'secondary drowning' — if a dog inhales water and seems unwell hours later, see a vet urgently.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-p004",
@@ -2512,7 +2652,8 @@
   "answer": "Recommended schedule:\n• Under 1 year: several visits for vaccinations, neutering discussion, parasite control.\n• Adult (1–7 years): annual wellness exam + vaccine boosters + weight check.\n• Senior (7+ years for cats and small dogs; 6+ for large dogs): every 6 months. Include blood and urine tests from age 7 — kidney disease, diabetes, and hyperthyroidism are caught far earlier with routine bloods. These often present with no symptoms until advanced.\n• Any time: if you notice new symptoms, changes in appetite/thirst/behaviour, or weight change. Many conditions are far cheaper and easier to treat when caught early. Regular parasite control should be year-round, not just at vet visits.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-p005",
@@ -2531,7 +2672,8 @@
   "answer": "Daily tooth brushing is the most effective way to prevent dental disease, which affects 80% of pets over 3 years old. Use a soft pet toothbrush (or finger brush to start) and pet-safe enzymatic toothpaste — NEVER human toothpaste (xylitol and fluoride are toxic to pets). Start slowly: let your pet lick the toothpaste for a week, then introduce the brush gradually. Focus on the outer surfaces of the back teeth where tartar builds up fastest. Work up to 30-second sessions on each side. Alternatives (less effective but helpful): dental chews (look for VOHC-approved products), dental water additives, and dental diet dry foods. Annual professional dental cleaning under anaesthetic is still recommended even with daily brushing.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-p006",
@@ -2551,7 +2693,8 @@
   "answer": "For minor wounds (small, clean, not gaping, not on the face or over a joint): clean gently with sterile saline or clean water; remove obvious debris; apply a thin layer of pet-safe antiseptic (diluted chlorhexidine or povidone-iodine — 1:10 dilution); cover loosely if the pet will lick it. See a vet if: the wound is deeper than a surface graze; gaping/won't stop bleeding; near an eye, joint, or major vessel; has discharge or bad smell; or the pet seems in significant pain. Do NOT use hydrogen peroxide (damages tissue), human antiseptic creams (many contain toxic compounds), or TCP without vet advice. Use an E-collar to prevent licking — saliva introduces bacteria.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "dog-l001",
@@ -2569,7 +2712,8 @@
   "answer": "Puppies need to go out after every meal, nap, and play session — typically every 1–2 hours when awake. The key steps:\n1. Take the puppy to the same outdoor spot on a lead every time.\n2. Wait patiently; when it goes, give huge praise and an immediate treat (within 2 seconds).\n3. Do not punish accidents indoors — this teaches hiding, not waiting to go outside.\n4. Clean indoor accidents with an enzyme cleaner (not bleach — ammonia smell attracts re-marking).\n5. Restrict access to the whole house until reliable — use a crate or puppy-proof room.\n6. At night: a puppy under 12 weeks cannot hold for more than 2–3 hours; expect 1–2 night trips.\nMost puppies are reliable indoors by 4–6 months with consistent training. Regression after 6 months may signal a UTI — see your vet.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "dog-l002",
@@ -2588,7 +2732,8 @@
   "answer": "Puppies explore the world with their mouths and must learn 'bite inhibition' — the concept that mouths on people are off-limits. The right approach:\n1. Yelp and immediately stop play the moment teeth touch skin — walk away for 10–30 seconds.\n2. Redirect to an appropriate chew toy immediately.\n3. Never use hands or feet as play objects.\n4. Avoid rough play that excites the puppy to bite.\n5. Teach 'leave it' and 'gentle' commands.\n6. Ensure the puppy gets enough physical and mental exercise — a tired puppy bites less.\n7. Provide appropriate chew toys (rubber toys, frozen damp flannel) — teething (3–7 months) is uncomfortable.\nConsistency from every family member is essential. If biting is very hard, frequent, or unresponsive to training, consult a qualified behaviourist.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "cat-l001",
@@ -2607,7 +2752,8 @@
   "answer": "The critical socialisation window for kittens is 2–7 weeks old, but settling a new kitten well is still possible at any age. Steps:\n1. Set up a safe room with food, water, litter, and cosy hides — do not force interaction.\n2. Sit quietly in the room daily and read aloud or just be present — let the kitten approach.\n3. Offer high-value treats from your hand; move your hand only slightly, letting the kitten close the distance.\n4. Gradually introduce gentle stroking when the kitten initiates contact.\n5. Avoid sudden movements, loud noises, and picking up before the kitten is comfortable.\n6. Expose gradually to new experiences: visitors, children, sounds (TV, washing machine) — always at the kitten's pace.\nMost shy kittens blossom with patient, low-pressure handling. Adult cats can also improve significantly over months.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-l001",
@@ -2627,7 +2773,8 @@
   "answer": "This is one of the hardest decisions a pet owner faces. Quality-of-life assessment tools (like the HHHHHMM scale) can help: consider Hurt (is pain controlled?), Hunger, Hydration, Hygiene, Happiness, Mobility, and More good days than bad. Signs that quality of life is poor: uncontrolled pain, inability to eat or drink, inability to stand or move without distress, loss of interest in surroundings, persistent breathing difficulty. Talk openly with your vet — they can help assess pain objectively. Palliative care (pain relief, anti-nausea medication, comfortable bedding) can improve quality and time. When good days become rare, euthanasia is a final act of kindness. Grief after losing a pet is real and valid — there is no shame in it.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-e001",
@@ -2647,7 +2794,8 @@
   "answer": "Veterinary bills for serious illness or accident can easily reach thousands. Insurance gives peace of mind to pursue the best treatment without financial constraint. Key things to look for:\n• Lifetime policy (pays the same condition year after year) vs. annual limit (condition dropped after 12 months) — lifetime is significantly better.\n• Maximum benefit per condition.\n• Excess amount (what you pay per claim).\n• Exclusions — pre-existing conditions, breed-specific conditions, preventive care.\n• Dental cover.\nInsure before your pet develops any conditions — pre-existing conditions are always excluded. The younger and healthier you insure, the lower the premium. Even a basic policy covering accidents and illnesses is better than none.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-e002",
@@ -2667,7 +2815,8 @@
   "answer": "Key household hazards:\n• Toxic plants: lilies (highly toxic to cats — all parts, even water from the vase, cause kidney failure), daffodil bulbs, tulip bulbs, oleander, sago palm, autumn crocus.\n• Foods: grapes/raisins, onions/garlic, xylitol (in many sugarless gum and baked goods), chocolate, macadamia nuts, alcohol.\n• Medications: paracetamol (fatal to cats), ibuprofen, naproxen, cold tablets.\n• Household products: some cleaning products, essential oil diffusers (especially eucalyptus, tea tree, peppermint for cats), antifreeze (sweet-tasting — lethal to cats and dogs).\n• Physical hazards: elastic bands, string/thread (cats), small toys, electrical cords, hot surfaces.\nIf you suspect ingestion of anything toxic, call your vet or an animal poison helpline immediately — do not wait for symptoms.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-e003",
@@ -2686,7 +2835,8 @@
   "answer": "For car sickness: keep journeys short initially and build up. Travel on an empty stomach or give a very light meal 3 hours before. Face the dog forward in a secure crate or use a seatbelt harness (dogs should not travel loose — it is a safety risk for the dog and driver). Fresh air helps — open windows slightly. Ask your vet about anti-nausea medication (maropitant) for dogs prone to vomiting. For anxiety about cars: start with just sitting in the parked car with treats, then brief engine-on sessions, then short drives to pleasant destinations (not just the vet). Never leave pets in a parked car in warm weather. For cats: cover the carrier and use Feliway spray 20 minutes before travel.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-e004",
@@ -2705,7 +2855,8 @@
   "answer": "Preparation (before birth): play recordings of baby sounds at low volume, then gradually louder. Set up baby equipment in advance so the pet can explore it calmly. Establish any new rules (e.g., off the bedroom) now — not suddenly when the baby arrives. Practice carrying a doll and rewarding calm behaviour. When baby comes home: bring home a blanket or clothing with the baby's smell first. Introduce pet and baby with the pet on a lead or the cat able to leave freely — never force close contact. Reward calm behaviour. Supervise ALL interactions — never leave a baby alone with any dog or cat, regardless of history. Watch for stress signals in pets (yawning, lip-licking, turning away in dogs; hiding, flattened ears in cats).",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-f001",
@@ -2723,7 +2874,8 @@
   "answer": "The PawLife photo check uses a trained AI model to look for visible signs that may be associated with five categories: normal appearance, skin irritation, wound or lesion, eye abnormality, and ear abnormality. It is designed as a first-step triage tool — it may notice something worth showing a vet, or it may reassure you that a photo looks normal for a healthy pet. Important limitations: the model works from a photo, not an examination; lighting, angle, and photo quality greatly affect accuracy; it cannot assess pain, internal problems, smell, or many conditions that require a physical exam. Always book a vet consultation if you have any concern — the photo check is a supplement to, not a replacement for, professional veterinary care.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-f002",
@@ -2742,7 +2894,8 @@
   "answer": "General eligibility criteria for pet blood donation:\n• Dogs: weight typically >25 kg, age 1–8 years, never pregnant, up-to-date vaccinations, good temperament, negative blood-borne disease tests.\n• Cats: weight >4 kg, age 1–8 years, indoor only (reduces infection risk), good temperament, up-to-date vaccinations.\n• Both: healthy, good veins, calm enough for the procedure without sedation.\nThe donation process: blood is drawn from the jugular vein under careful monitoring (takes 5–10 minutes for dogs, 10–15 for cats). Dogs donate approximately 450 ml every 3 months; cats donate 50 ml every 3 months. Donors are usually compensated with a free blood type, health checks, and sometimes parasite control. Register your interest on the PawLife Donate page — a vet will confirm eligibility.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-f003",
@@ -2760,7 +2913,8 @@
   "answer": "Before the appointment:\n• Write down symptoms: when they started, how often, severity, any triggers (eating, exercise).\n• Note any changes: weight, appetite, thirst, stool, urine, behaviour.\n• Bring a fresh stool sample if the visit involves digestive symptoms (use a clean container, collected within 12 hours).\n• Bring a urine sample if urinary symptoms are present (collect mid-stream in a clean jar, ideally first morning urine, within 2–4 hours).\n• Bring previous medical records if visiting a new vet.\n• Bring any medications your pet is currently taking.\n• Fast your pet for 4–6 hours before if a blood test or general anaesthetic is likely.\n• Bring a carrier for cats and small pets. Keep dogs on a lead at all times in the waiting room.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-f004",
@@ -2779,7 +2933,8 @@
   "answer": "Signs of dehydration: skin turgor test — gently pinch the skin on the back of the neck; it should spring back immediately. Slow return (2+ seconds) suggests dehydration. Other signs: dry or sticky gums (normally moist and slippery), sunken eyes, lethargy, and thick ropy saliva. Mild dehydration (pet still eating and drinking a little): offer fresh water frequently; try ice cubes, a water fountain, or adding a splash of chicken broth to water. Moderate-severe dehydration (not drinking, very lethargic): this needs veterinary fluids (subcutaneous or IV). Do not force water into a pet's mouth — risk of inhalation. See your vet same-day for dehydration alongside vomiting or diarrhoea.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-f005",
@@ -2799,7 +2954,8 @@
   "answer": "Many lumps in pets are benign — especially lipomas (soft, moveable fatty lumps) in middle-aged dogs. However, every new lump should be checked. See your vet promptly for: a lump that has appeared suddenly and grown quickly; a lump that is hard, irregular, or firmly attached to underlying tissue; a lump that ulcerates, bleeds, or oozes; a lump on the limbs, face, or near a lymph node; any lump in a cat (cats develop fewer benign lumps than dogs — a higher proportion of cat lumps are malignant). The vet will often do a fine-needle aspirate (painless procedure taking 1 minute) which gives a lot of information. Even benign lipomas should be noted, measured, and monitored every 3 months.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-add001",
@@ -2818,7 +2974,8 @@
   "answer": "Normal rectal temperature: dogs and cats 38.0–39.2°C (100.4–102.5°F). A temperature above 39.5°C (103.1°F) is a fever in pets. Signs you might notice without a thermometer: warm/dry nose (not reliable on its own), hot ears, shivering, lethargy, loss of appetite, panting. Use a digital rectal thermometer lubricated with petroleum jelly — insert 2.5 cm into the rectum for 60 seconds. Never give human fever medications (paracetamol is fatal to cats; ibuprofen is toxic to both). For a temperature above 40°C (104°F) or any fever in a puppy/kitten: see a vet the same day. For mild fever with otherwise normal behaviour: offer cool water and monitor. If the fever persists more than 24 hours, see a vet.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-add002",
@@ -2837,7 +2994,8 @@
   "answer": "Yes — many common pet infections are contagious between animals of the same species. Dogs: kennel cough, parvovirus, distemper, canine influenza, mange, ringworm. Cats: cat flu (herpesvirus, calicivirus), panleukopenia, ringworm, Bordetella, upper respiratory infections, FIV (through bite wounds), feline leukaemia. Isolate the sick pet immediately in a separate room with its own food, water, and litter/toilet area. Wash hands thoroughly after handling the sick pet. Use separate bedding, toys, and bowls. Clean shared spaces with a veterinary-grade disinfectant. Get the sick pet diagnosed promptly so you know exactly what you are dealing with. Up-to-date vaccinations protect against many common contagious diseases.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "both-add003",
@@ -2856,7 +3014,8 @@
   "answer": "They look similar but have different causes. Vomiting is an active process — the pet heaves and retches before expelling digested or partially digested food (often with bile). It involves the whole abdomen. Regurgitation is passive — food slides back up effortlessly, often undigested, shortly after eating; there is no retching. Regurgitation suggests an oesophageal problem. For dogs: vomiting yellow bile on an empty stomach (usually morning) is often 'hunger pukes' — try a small late-night snack. Vomiting after eating too fast: use a slow-feeder bowl. Single episode of vomiting in an otherwise bright dog: monitor and withhold food for 2–4 hours, then offer a bland diet. Seek vet advice: vomiting more than twice in 24 hours, blood in vomit, concurrent diarrhoea, lethargy, or the pet is a puppy or senior.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "dog-add001",
@@ -2875,7 +3034,8 @@
   "answer": "Persistent bad breath in dogs is almost always a sign of dental disease (tartar, gingivitis, periodontal disease) — not a normal dog smell. 80% of dogs over 3 years have some dental disease. See your vet for a dental assessment. Very bad breath with a sweet or fruity smell suggests diabetes. An ammonia or urine smell suggests kidney disease. These need prompt investigation. Prevention: daily tooth brushing is the gold standard. VOHC-approved dental chews, dental diet foods, and water additives help. Book professional dental cleaning if your vet finds significant tartar — dental disease is painful and bacteria from the mouth enter the bloodstream, affecting the heart and kidneys.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
  },
  {
   "id": "cat-add001",
@@ -2894,6 +3054,281 @@
   "answer": "Sudden litter box avoidance has two categories: medical and behavioural. Rule out medical causes first: urinary tract infection (straining, blood in urine, frequent trips), constipation, diarrhoea, or pain from arthritis (the box may be hard to access). See a vet if any medical signs. Behavioural causes: dirty litter tray (scoop daily, full clean weekly); wrong type of litter (cats often prefer fine, unscented clay); tray too small (should be 1.5x the cat's length); bad location (near food, in a busy area, with no escape route); too few trays (rule: one per cat plus one); recent stress (new pet, move, change in routine). Try a second tray in a different location with a different type of litter. Never punish — it increases anxiety and makes the problem worse.",
   "source": "Pending review",
   "reviewed_on": null,
-  "reviewer": "Pending"
+  "reviewer": "Pending",
+  "priority": 1
+ },
+ {
+  "id": "dog-add002",
+  "topic": "Puppy nutrition",
+  "species": "dog",
+  "priority": 2,
+  "keywords": [
+   "puppy food",
+   "puppy feeding",
+   "puppy diet",
+   "how much to feed puppy",
+   "puppy nutrition",
+   "what to feed puppy"
+  ],
+  "question": "What should I feed my puppy and how often?",
+  "answer": "Puppies need food specially formulated for growth — look for labels that say 'complete nutrition for puppies' or 'growth'. Feed 3-4 times a day up to 6 months, then twice daily. Measure portions following the pack guidance for your puppy's expected adult weight. Avoid human food, especially grapes, raisins, onions, garlic, chocolate, and xylitol (found in sugar-free products). Fresh water should always be available. Ask your vet for a feeding plan at your first vaccination appointment.",
+  "source": "Draft",
+  "reviewed_on": null,
+  "reviewer": "Pending veterinary review"
+ },
+ {
+  "id": "cat-add002",
+  "topic": "Kitten nutrition",
+  "species": "cat",
+  "priority": 2,
+  "keywords": [
+   "kitten food",
+   "kitten feeding",
+   "kitten diet",
+   "how much to feed kitten",
+   "what to feed kitten"
+  ],
+  "question": "What should I feed my kitten and how often?",
+  "answer": "Kittens need high-protein food labelled 'complete for kittens' — their nutritional needs differ from adult cats. Feed 3-4 small meals a day up to 6 months, then gradually reduce to twice daily. Wet food supports hydration; dry food supports dental health. Never feed dog food to cats as it lacks taurine, an essential nutrient for feline heart and eye health. Always have fresh water available. Discuss a feeding schedule with your vet at the first check-up.",
+  "source": "Draft",
+  "reviewed_on": null,
+  "reviewer": "Pending veterinary review"
+ },
+ {
+  "id": "dog-add003",
+  "topic": "Senior dog care",
+  "species": "dog",
+  "priority": 2,
+  "keywords": [
+   "senior dog",
+   "old dog",
+   "ageing dog",
+   "elderly dog",
+   "older dog"
+  ],
+  "question": "How should I care for my senior dog?",
+  "answer": "Dogs are generally considered senior from age 7 (earlier for large breeds). Senior dogs benefit from: twice-yearly vet check-ups, joint supplements (ask your vet about glucosamine/omega-3), senior-formula food with adjusted calories, gentle exercise adapted to their ability, dental checks, and monitoring for lumps, weight changes, increased thirst or confusion. Keep routines consistent — older dogs cope less well with sudden changes.",
+  "source": "Draft",
+  "reviewed_on": null,
+  "reviewer": "Pending veterinary review"
+ },
+ {
+  "id": "cat-add003",
+  "topic": "Senior cat care",
+  "species": "cat",
+  "priority": 2,
+  "keywords": [
+   "senior cat",
+   "old cat",
+   "ageing cat",
+   "elderly cat",
+   "older cat"
+  ],
+  "question": "How should I care for my senior cat?",
+  "answer": "Cats are considered senior from about age 10-11. Key things to monitor: weight loss (common with hyperthyroidism, diabetes, or kidney disease), increased thirst or urination, changes in grooming, stiffness or reluctance to jump. Senior cats benefit from twice-yearly vet visits, senior-formula food, easy-access litter trays (lower sides), comfortable warm spots, and gentle play. Blood tests can detect thyroid and kidney disease early when treatment is most effective.",
+  "source": "Draft",
+  "reviewed_on": null,
+  "reviewer": "Pending veterinary review"
+ },
+ {
+  "id": "dog-add004",
+  "topic": "Dog fever",
+  "species": "dog",
+  "priority": 2,
+  "keywords": [
+   "dog fever",
+   "dog temperature",
+   "dog hot",
+   "dog feels hot",
+   "high temperature dog"
+  ],
+  "question": "How do I know if my dog has a fever and what should I do?",
+  "answer": "Normal dog temperature is 38-39.2 degrees C. Signs of fever: lethargy, loss of appetite, shivering, coughing, or nasal discharge. The only reliable check is a rectal thermometer. Do NOT give human paracetamol, ibuprofen or aspirin — these are toxic to dogs. If temperature exceeds 39.5 degrees or your dog seems very unwell, see a vet the same day. For mild suspected fever, ensure access to fresh water and monitor closely.",
+  "source": "Draft",
+  "reviewed_on": null,
+  "reviewer": "Pending veterinary review"
+ },
+ {
+  "id": "cat-add004",
+  "topic": "Cat fever",
+  "species": "cat",
+  "priority": 2,
+  "keywords": [
+   "cat fever",
+   "cat temperature",
+   "cat feels hot",
+   "high temperature cat"
+  ],
+  "question": "How do I know if my cat has a fever?",
+  "answer": "Normal cat temperature is 38-39.2 degrees C. Signs of fever in cats: lethargy, loss of appetite, shivering, warm ears, rapid breathing, or hiding. Never give ibuprofen, paracetamol or aspirin to cats — these are fatal. A cat with suspected fever that is also not eating or vomiting needs vet attention the same day. Cats tend to hide illness, so behaviour changes often indicate a problem.",
+  "source": "Draft",
+  "reviewed_on": null,
+  "reviewer": "Pending veterinary review"
+ },
+ {
+  "id": "dog-add005",
+  "topic": "Dog neutering",
+  "species": "dog",
+  "priority": 2,
+  "keywords": [
+   "spay",
+   "neuter",
+   "castrate",
+   "desex",
+   "dog neuter",
+   "dog spay",
+   "castration"
+  ],
+  "question": "Should I neuter or spay my dog, and when?",
+  "answer": "Neutering prevents unwanted pregnancies and reduces risks of certain cancers and pyometra (uterine infection). Timing depends on breed and size: small breeds are often neutered at 6 months; large breeds may benefit from waiting until 12-18 months for skeletal maturity. Discuss with your vet as the best timing is individual. Recovery from routine neutering typically takes 10-14 days.",
+  "source": "Draft",
+  "reviewed_on": null,
+  "reviewer": "Pending veterinary review"
+ },
+ {
+  "id": "cat-add005",
+  "topic": "Cat neutering",
+  "species": "cat",
+  "priority": 2,
+  "keywords": [
+   "spay cat",
+   "neuter cat",
+   "desex cat",
+   "castrate cat"
+  ],
+  "question": "When should I neuter or spay my cat?",
+  "answer": "Cats are typically neutered from 4-6 months. Early neutering prevents unwanted pregnancies (cats can get pregnant from 4 months) and reduces spraying, roaming and fighting in males. Spaying prevents pyometra and reduces mammary tumour risk. Indoor cats still benefit. Recovery is usually 7-10 days. Keep the cat indoors while healing.",
+  "source": "Draft",
+  "reviewed_on": null,
+  "reviewer": "Pending veterinary review"
+ },
+ {
+  "id": "both-add004",
+  "topic": "Pet anxiety",
+  "species": "both",
+  "priority": 2,
+  "keywords": [
+   "anxiety",
+   "stressed",
+   "fearful",
+   "nervous",
+   "scared",
+   "pet stress",
+   "pet anxiety"
+  ],
+  "question": "My pet seems anxious and stressed — what can I do?",
+  "answer": "Signs of anxiety: hiding, excessive vocalisation, panting, destructive behaviour, eliminating indoors, or aggression. Common triggers: loud noises, new environments, changes in routine, being left alone. Strategies that help: consistent routine, safe hiding spots, calming pheromone diffusers (Adaptil for dogs, Feliway for cats), positive reward-based training, and gradual desensitisation. For severe anxiety, see a vet to rule out pain and consider a veterinary behaviourist.",
+  "source": "Draft",
+  "reviewed_on": null,
+  "reviewer": "Pending veterinary review"
+ },
+ {
+  "id": "both-add005",
+  "topic": "Pet insurance",
+  "species": "both",
+  "priority": 1,
+  "keywords": [
+   "pet insurance",
+   "insurance",
+   "vet bills",
+   "cost of vet",
+   "vet costs"
+  ],
+  "question": "Is pet insurance worth it?",
+  "answer": "Vet costs can be significant — emergency surgery or chronic disease management can cost thousands. Insurance spreads this risk. When choosing a policy: check if conditions are covered for life or just a fixed period, check the annual limit, and the excess. Policies taken when pets are young and healthy are cheaper and cover more. If you cannot afford insurance, a dedicated savings account helps. Never delay vet care due to cost without asking the clinic about payment plans.",
+  "source": "Draft",
+  "reviewed_on": null,
+  "reviewer": "Pending veterinary review"
+ },
+ {
+  "id": "dog-add006",
+  "topic": "Dog food amounts",
+  "species": "dog",
+  "priority": 2,
+  "keywords": [
+   "how much to feed dog",
+   "dog food amount",
+   "dog portion",
+   "how much food dog",
+   "dog feeding amount"
+  ],
+  "question": "How much food should I give my dog each day?",
+  "answer": "The right amount depends on weight, age, activity level, and the specific food. Start with the feeding guide on the packet (based on current or ideal weight). You should be able to feel the ribs without pressing hard, but not see them. Most adult dogs do well with two meals a day. Treats should be no more than 10% of daily calories. If your dog is gaining or losing weight unexpectedly, ask your vet to check.",
+  "source": "Draft",
+  "reviewed_on": null,
+  "reviewer": "Pending veterinary review"
+ },
+ {
+  "id": "cat-add006",
+  "topic": "Cat food amounts",
+  "species": "cat",
+  "priority": 2,
+  "keywords": [
+   "how much to feed cat",
+   "cat food amount",
+   "cat portion",
+   "cat feeding amount",
+   "how much food cat"
+  ],
+  "question": "How much food should I give my cat each day?",
+  "answer": "An average adult cat needs about 200-300 kcal per day depending on size and activity. Use the pack feeding guide and adjust based on body condition — ribs should be just feelable. Wet food (pouches/cans) increases water intake which is important for kidney health. Avoid leaving dry food out all day for overweight cats. Always ensure fresh water is available.",
+  "source": "Draft",
+  "reviewed_on": null,
+  "reviewer": "Pending veterinary review"
+ },
+ {
+  "id": "dog-add007",
+  "topic": "Dog grooming basics",
+  "species": "dog",
+  "priority": 2,
+  "keywords": [
+   "dog grooming",
+   "dog bath",
+   "dog brush",
+   "dog coat care",
+   "brushing dog",
+   "bathing dog"
+  ],
+  "question": "How often should I groom and bathe my dog?",
+  "answer": "Grooming frequency depends on coat type. Short coats need brushing once a week and bathing every 4-8 weeks. Long or double coats may need daily brushing to prevent mats and bathing every 3-4 weeks. Use dog-specific shampoo — human shampoo disrupts the skin pH. Brush before bathing to remove loose fur. Check ears for odour or debris weekly. Trim nails monthly or when you hear clicking on the floor. Regular grooming is also a good time to check for lumps, skin problems, ticks and fleas.",
+  "source": "Draft",
+  "reviewed_on": null,
+  "reviewer": "Pending veterinary review"
+ },
+ {
+  "id": "cat-add007",
+  "topic": "Cat grooming basics",
+  "species": "cat",
+  "priority": 2,
+  "keywords": [
+   "cat grooming",
+   "cat brush",
+   "cat coat care",
+   "brushing cat",
+   "bathing cat"
+  ],
+  "question": "Do I need to groom my cat?",
+  "answer": "Most cats groom themselves well but benefit from regular brushing. Short-haired cats benefit from weekly brushing; long-haired cats (Persians, Ragdolls) need daily brushing to prevent mats and reduce hairballs. Brush in the direction of hair growth. Cats rarely need baths unless they cannot groom themselves (older, obese, or after getting into something dirty). Check ears weekly. Trim nails every 2-3 weeks — use cat nail clippers and avoid cutting into the quick (pink part).",
+  "source": "Draft",
+  "reviewed_on": null,
+  "reviewer": "Pending veterinary review"
+ },
+ {
+  "id": "both-add006",
+  "topic": "Pet travel",
+  "species": "both",
+  "priority": 1,
+  "keywords": [
+   "pet travel",
+   "travelling with pet",
+   "car journey pet",
+   "pet car sick",
+   "long journey pet"
+  ],
+  "question": "How do I travel safely with my pet?",
+  "answer": "For cars: use a secure carrier or harness-to-seatbelt for dogs; cats should always travel in a carrier. Never leave pets in a parked car in warm weather — temperatures rise rapidly and can be fatal. For long journeys: bring food, water, and a familiar blanket. For international travel: check vaccination, microchip and passport/health certificate requirements well in advance (at least 3-4 months). Some pets are prone to travel sickness — ask your vet about anti-nausea medication if needed.",
+  "source": "Draft",
+  "reviewed_on": null,
+  "reviewer": "Pending veterinary review"
  }
 ]

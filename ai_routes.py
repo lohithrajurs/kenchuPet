@@ -108,9 +108,11 @@ def init_ai(app, db_path, get_db):
                 "SELECT role, content FROM ai_messages WHERE conversation_id=? ORDER BY id", (conv["id"],))]
         # ?prefill= comes from "Ask AI about this result" on the image screening page
         prefill = request.args.get("prefill", "")[:500]
+        from ai.knowledge import ITEMS as _KB_ITEMS
         return render_template("ai_assistant.html", pets=my_pets(), conversation_id=conv["id"] if conv else None,
                                messages=msgs, max_chars=config.CHAT_MAX_CHARS,
-                               llm_ready=chat_service.llm_configured(), prefill=prefill)
+                               llm_ready=chat_service.llm_configured(), prefill=prefill,
+                               kb_size=len(_KB_ITEMS))
 
     @bp.get("/ai/image-screening")
     @page
@@ -159,7 +161,8 @@ def init_ai(app, db_path, get_db):
         db.commit()
         return jsonify({"reply": result["reply"], "urgency": result["urgency"],
                         "disclaimer": result["disclaimer"], "conversation_id": conv_id,
-                        "follow_up": result.get("follow_up", [])})
+                        "follow_up": result.get("follow_up", []),
+                        "topic": result.get("topic", "")})
 
     # ---- image screening -----------------------------------------------------
     @bp.post("/api/ai/image-screening")

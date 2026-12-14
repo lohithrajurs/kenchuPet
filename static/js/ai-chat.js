@@ -18,7 +18,7 @@
     var petId = chat.dataset.pet;
     if (petId) {
       var sel = document.getElementById('pet');
-      if (sel) { sel.value = petId; }
+      if (sel) { sel.value = petId; triggerPetChips(sel); }
     }
   })();
 
@@ -108,6 +108,13 @@
     followUpRow.hidden = false;
   }
 
+  // ---- Urgency badge helpers ----
+  var URGENCY_CONFIG = {
+    routine:   { icon: '', cls: '', text: '' },
+    soon:      { icon: '⚠️', cls: 'urgency-soon',      text: 'Consider seeing a vet soon' },
+    emergency: { icon: '🚨', cls: 'urgency-emergency',  text: 'Seek emergency vet care now' }
+  };
+
   async function send(text, isRetry) {
     if (busy) return;
     text = text.trim();
@@ -137,11 +144,20 @@
       emergency.hidden = !isEmergency;
       const el = addMessage('assistant', data.reply, { emergency: isEmergency });
 
+      // Topic source badge — shows which knowledge base entry matched
+      if (data.topic) {
+        const topicBadge = document.createElement('span');
+        topicBadge.className = 'topic-badge';
+        topicBadge.textContent = data.topic;
+        el.insertBefore(topicBadge, el.firstChild);
+      }
+
       // Urgency badge
-      if (data.urgency === 'soon') {
+      var uc = URGENCY_CONFIG[data.urgency] || URGENCY_CONFIG.routine;
+      if (uc.text) {
         const badge = document.createElement('span');
-        badge.className = 'urgency-badge';
-        badge.textContent = 'Consider seeing a vet soon';
+        badge.className = 'urgency-badge ' + uc.cls;
+        badge.textContent = (uc.icon ? uc.icon + ' ' : '') + uc.text;
         el.appendChild(badge);
       }
 
@@ -178,7 +194,14 @@
   }
 
   function greet() {
-    addMessage('assistant', 'Hi! I can help with general dog and cat care — health, nutrition, behaviour, and more. What would you like to know?');
+    var sel = document.getElementById('pet');
+    var opt = sel && sel.selectedOptions[0];
+    var petName = opt && opt.value ? opt.textContent.trim() : '';
+    if (petName) {
+      addMessage('assistant', 'Hi! I can see you have ' + petName + '. I will tailor my answers accordingly. What would you like to know about their care?');
+    } else {
+      addMessage('assistant', 'Hi! I can help with general dog and cat care — health, nutrition, behaviour, vaccines, grooming and more. What would you like to know?');
+    }
   }
 
   sendBtn.addEventListener('click', function () { send(input.value); });
@@ -191,23 +214,57 @@
     c.addEventListener('click', function () { send(c.textContent); });
   });
 
+  // ---- Topic grid cards ----
+  document.querySelectorAll('.topic-card').forEach(function (card) {
+    card.addEventListener('click', function () {
+      var q = card.dataset.query;
+      var species = card.dataset.species;
+      // If no species on the card, check the pet selector
+      if (!species) {
+        var sel = document.getElementById('pet');
+        var opt = sel && sel.selectedOptions[0];
+        species = opt && opt.dataset.type;
+      }
+      // For the query, prepend dog/cat if we know the species
+      if (species === 'dog' || species === 'cat') {
+        q = q.replace(/\bmy pet\b/g, 'my ' + species);
+      }
+      input.value = q;
+      input.focus();
+      updateCounter();
+    });
+  });
+
+  // ---- Quick symptom chips ----
+  document.querySelectorAll('.symptom-chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var q = chip.dataset.query;
+      var sel = document.getElementById('pet');
+      var opt = sel && sel.selectedOptions[0];
+      var species = opt && opt.dataset.type;
+      if (species === 'dog' || species === 'cat') {
+        q = q.replace(/\bmy pet\b/g, 'my ' + species);
+      }
+      send(q);
+    });
+  });
+
   // ---- Species-aware suggestion chips ----
-  // When a pet is selected, swap the visible chips for species-appropriate ones
   var dogChips = [
-    'My dog has not eaten today. What should I observe?',
-    'What vaccinations does my puppy need?',
+    'What should I feed my puppy and how often?',
+    'My dog has not eaten today — what should I watch for?',
     'My dog is shaking its head — ear infection?',
     'How do I keep my dog calm during fireworks?',
     'My dog is limping after playing in the park.',
     'What human foods are toxic to dogs?'
   ];
   var catChips = [
+    'What should I feed my kitten and how often?',
     'My cat is drinking a lot and losing weight.',
     'My cat is straining to urinate — is this urgent?',
     'My old cat yowls at night and seems confused.',
     'My cat has stopped using the litter tray.',
-    'What are signs of kidney disease in cats?',
-    'What human foods are safe for cats?'
+    'What are signs of kidney disease in cats?'
   ];
   var defaultChips = [
     'My dog has not eaten today. What should I observe?',
@@ -230,12 +287,16 @@
     });
   }
 
-  document.getElementById('pet').addEventListener('change', function () {
-    var opt = this.selectedOptions[0];
+  function triggerPetChips(sel) {
+    var opt = sel.selectedOptions[0];
     var t = opt && opt.dataset.type;
     if (t === 'dog') refreshChips(dogChips);
     else if (t === 'cat') refreshChips(catChips);
     else refreshChips(defaultChips);
+  }
+
+  document.getElementById('pet').addEventListener('change', function () {
+    triggerPetChips(this);
   });
 
   let initial = [];

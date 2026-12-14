@@ -9,7 +9,9 @@ from collections import Counter
 
 _PATH = os.path.join(os.path.dirname(__file__), "knowledge_base.json")
 _STOP = set("a an the my is are was of to for and or in on it its i me do does what how should can with your has have not no be this that about "
-            "there been being very really just please help need want get got any some when why which who will would could our out into over from".split())
+            "there been being very really just please help need want get got any some when why which who will would could our out into over from "
+            "tell show look find give take make keep today now ago since still let put try use say know think feel go come also "
+            "won lost win game play played football cricket soccer basketball match won film movie book story poem song weather news ".split())
 with open(_PATH, encoding="utf-8") as f:
     ITEMS = json.load(f)
 
@@ -80,7 +82,7 @@ def _expand(terms):
         if t in _DF or len(t) < 5:
             out.append(t)
             continue
-        m = difflib.get_close_matches(t, _VOCAB, n=1, cutoff=0.82)
+        m = difflib.get_close_matches(t, _VOCAB, n=1, cutoff=0.75)
         out.append(m[0] if m else t)
     return out
 
@@ -116,11 +118,37 @@ def search(query, species=None, limit=3, min_score=6.0):
        the results so the most *semantically* relevant item comes first.
     This gives us the safety of BM25 thresholding with the accuracy of
     semantic retrieval.
+
+    The threshold scales down for short queries (2-3 tokens) since common
+    words like "dog/cat" suppress BM25 scores even on a good match.
     """
+    # Adaptive threshold: short queries can't generate high BM25 scores.
+    # For 1-token queries we do NOT lower the threshold (too risky).
+    q_tokens = _tokens(query)
+    effective_min = min_score
+    if len(q_tokens) == 2:
+        effective_min = min(min_score, 5.0)
+    elif len(q_tokens) in (3, 4):
+        effective_min = min(min_score, 5.5)
+
     # --- BM25 relevance gate ---
     ranked = score_items(query, species)
-    if not ranked or ranked[0][0] < min_score:
+    if not ranked or ranked[0][0] < effective_min:
         return []
+    # For 2-token queries: at least one result in top-5 must contain BOTH tokens.
+    # This prevents a single common verb (e.g. "tell") from faking a match.
+    # Use EXPANDED tokens (typo-corrected) so "limpng" matches "limping" in docs.
+    if len(q_tokens) == 2:
+        expanded_q = set(_expand(q_tokens))
+        need = 2
+        any_dual = False
+        for _, it in ranked[:5]:
+            doc = _DOCS[ITEMS.index(it)]
+            if sum(1 for t in expanded_q if t in doc) >= need:
+                any_dual = True
+                break
+        if not any_dual:
+            return []
 
     # --- LSA re-ranking (best of both) ---
     try:
@@ -146,27 +174,37 @@ def related_questions(found_items, species=None, n=3) -> list[str]:
     try:
         from ai.semantic_index import get_index
         idx = get_index()
-        # Use the first found item's question as a pivot query
+        # Use a wider top_k (30) so we can filter out already-found items and still get candidates
         pivot = found_items[0]["question"]
-        pivot_res = idx.search(pivot, species, top_k=n + len(found_ids) + 2, min_score=0.08)
+        pivot_res = idx.search(pivot, species, top_k=30, min_score=0.05)
         candidates = [it for _, it in pivot_res
                       if it["id"] not in found_ids and it["topic"] not in found_topics]
-        return [it["question"] for it in candidates[:n]]
+        if candidates:
+            return [it["question"] for it in candidates[:n]]
     except Exception:
         pass
-    # BM25 fallback: pick from same topic cluster
+    # BM25 fallback: items sharing keywords with any found item
+    found_kws = {kw for fi in found_items for kw in fi.get("keywords", [])}
     out = []
+    seen_topics = set(found_topics)
     for it in ITEMS:
-        if it["id"] in found_ids:
+        if it["id"] in found_ids or it["topic"] in seen_topics:
             continue
         if species and it["species"] not in (species, "both"):
             continue
-        if any(k in it.get("keywords", []) for k in
-               [kw for fi in found_items for kw in fi.get("keywords", [])]):
+        if found_kws & set(it.get("keywords", [])):
             out.append(it["question"])
+            seen_topics.add(it["topic"])
         if len(out) >= n:
             break
-    return out
+    # Last resort: return high-quality general questions for the species
+    if not out:
+        general = [it["question"] for it in ITEMS
+                   if it["id"] not in found_ids
+                   and (not species or it["species"] in (species, "both"))
+                   and it.get("priority", 0) >= 1]
+        out = general[:n]
+    return out[:n]
 
 
 def suggestions(species=None, limit=6):

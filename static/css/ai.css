@@ -112,3 +112,27 @@
 
 /* ---- Species mismatch warning inside result ---- */
 .notice.warning-banner strong{display:block;margin-bottom:4px}
+
+/* ---- Quick topic category grid ---- */
+.topic-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.topic-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px;background:var(--panel);border:1.5px solid var(--line);border-radius:16px;cursor:pointer;font:inherit;font-size:13px;font-weight:700;color:var(--ink);transition:border-color .18s,box-shadow .18s;text-align:center}
+.topic-card:hover,.topic-card:focus-visible{border-color:var(--teal);box-shadow:0 2px 12px rgba(30,139,159,.18);background:var(--panel-soft)}
+.topic-icon{font-size:1.6rem;line-height:1}
+@media (max-width:720px){.topic-grid{grid-template-columns:repeat(4,1fr);gap:8px}.topic-card{padding:10px 6px;font-size:11px}.topic-icon{font-size:1.3rem}}
+@media (max-width:420px){.topic-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ---- Quick symptom chips row ---- */
+.symptom-row-wrap{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.symptom-label{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap;padding-top:9px;flex:none}
+.symptom-row{display:flex;flex-wrap:wrap;gap:6px}
+.symptom-chip{padding:6px 13px;min-height:36px;border-radius:999px;border:1px solid var(--line);background:var(--panel-soft);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.symptom-chip:hover{border-color:var(--teal);background:var(--teal);color:var(--button-text)}
+
+/* ---- Topic source badge on assistant replies ---- */
+.topic-badge{display:inline-block;margin-bottom:7px;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:700;background:var(--panel-soft);color:var(--muted);border:1px solid var(--line);letter-spacing:.01em}
+
+/* ---- Enhanced urgency badges ---- */
+.urgency-badge.urgency-soon{background:#fff4e0;color:#7a4e00;border-color:#f0c060}
+.urgency-badge.urgency-emergency{background:#ffe5e1;color:#8b1a14;border-color:#e9a49e}
+.dark-mode .urgency-badge.urgency-soon{background:#3d2f00;color:#ffd97a;border-color:#9a7a20}
+.dark-mode .urgency-badge.urgency-emergency{background:#4a1f1d;color:#ffd9d5;border-color:#8a3b36}
