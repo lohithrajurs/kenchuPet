@@ -112,10 +112,36 @@ def _build_result(base, scores, model_version):
             "message": "This is an AI visual screening result, not a veterinary diagnosis."}
 
 
+def _check_species(jpeg_bytes, claimed_species: str) -> str | None:
+    """Return a human-readable warning string when the image species doesn't match, or None."""
+    try:
+        from services import local_model
+        if not local_model.species_model_available():
+            return None
+        img = Image.open(io.BytesIO(jpeg_bytes)).convert("RGB")
+        result = local_model.detect_species(img)
+        if result is None:
+            return None
+        detected = result["species"]
+        conf = result["confidence"]
+        # Only warn when we're confident enough (>= 65 %) and species differs
+        if conf >= 0.65 and detected != claimed_species:
+            other = "cat" if claimed_species == "dog" else "dog"
+            return (
+                f"The photo looks like a <strong>{detected}</strong> ({conf:.0%} confidence) "
+                f"but you selected <strong>{claimed_species}</strong>. "
+                "If this is intentional you can ignore this message; otherwise select the correct species and try again."
+            )
+    except Exception as exc:
+        log.warning("Species check failed: %s", exc)
+    return None
+
+
 def screen(jpeg_bytes, species, quality_issue=None):
     """Return a result dict. status: completed | uncertain | unable_to_assess | unavailable."""
     base = {"species": species, "predicted_category": None, "category_label": None, "model_score": None,
-            "uncertain": True, "model_version": None, "next_step": None}
+            "uncertain": True, "model_version": None, "next_step": None,
+            "species_warning": _check_species(jpeg_bytes, species)}
 
     if quality_issue:
         return {**base, "status": "unable_to_assess",

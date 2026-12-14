@@ -197,6 +197,18 @@ def init_ai(app, db_path, get_db):
         return jsonify(result)
 
     # ---- history -------------------------------------------------------------
+    @bp.delete("/api/ai/history")
+    @api
+    def clear_all_history():
+        """Delete all image-screening records for the current user."""
+        db, uid = get_db(), g.user["id"]
+        rows = db.execute("SELECT image_reference FROM ai_image_analyses WHERE user_id=?", (uid,)).fetchall()
+        for row in rows:
+            storage_service.delete(row["image_reference"])
+        db.execute("DELETE FROM ai_image_analyses WHERE user_id=?", (uid,))
+        db.commit()
+        return jsonify({"cleared": len(rows)})
+
     @bp.get("/api/ai/history")
     @api
     def history():

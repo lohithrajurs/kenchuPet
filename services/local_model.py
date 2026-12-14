@@ -4,6 +4,8 @@ Expected layout:
   models/
     pet_health.onnx      – trained MobileNetV2 classifier (see training/export_onnx.py)
     metadata.json        – {"class_names":[...], "image_size":224, "model_version":"..."}
+    species.onnx         – optional dog/cat binary classifier (see training/train_species_quick.py)
+    species_meta.json    – {"classes":["cat","dog"], "threshold":0.5, "image_size":224}
 
 If those files are missing the module reports MODEL_AVAILABLE=False and the caller falls back
 to the remote inference service (IMAGE_INFERENCE_URL) or quality-check-only mode.
@@ -25,10 +27,14 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 _MODEL_DIR = os.path.join(_HERE, "..", "models")
 _ONNX_PATH = os.path.join(_MODEL_DIR, "pet_health.onnx")
 _META_PATH = os.path.join(_MODEL_DIR, "metadata.json")
+_SP_ONNX   = os.path.join(_MODEL_DIR, "species.onnx")
+_SP_META   = os.path.join(_MODEL_DIR, "species_meta.json")
 
-# Populated on first call to predict()
-_session = None
-_meta = None
+# Populated on first call to predict() / detect_species()
+_session    = None
+_meta       = None
+_sp_session = None
+_sp_meta    = None
 
 
 def model_available():
@@ -67,6 +73,49 @@ def _load():
     with open(_META_PATH, encoding="utf-8") as f:
         _meta = json.load(f)
     log.info("Model loaded: %s, classes: %s", _meta.get("model_version"), _meta.get("class_names"))
+
+
+def species_model_available() -> bool:
+    """Return True when the optional dog/cat species classifier exists on disk."""
+    return os.path.isfile(_SP_ONNX) and os.path.isfile(_SP_META)
+
+
+def _load_species():
+    global _sp_session, _sp_meta
+    if _sp_session is not None:
+        return
+    import onnxruntime as rt
+    opts = rt.SessionOptions()
+    opts.log_severity_level = 3
+    opts.intra_op_num_threads = 2
+    _sp_session = rt.InferenceSession(_SP_ONNX, sess_options=opts, providers=["CPUExecutionProvider"])
+    with open(_SP_META, encoding="utf-8") as f:
+        _sp_meta = json.load(f)
+    log.info("Species model loaded")
+
+
+def detect_species(pil_image: Image.Image) -> dict | None:
+    """Predict whether the image shows a dog or cat.
+
+    Returns {"species": "dog"|"cat", "confidence": float} or None if the
+    species model is not installed.  Confidence below 0.60 is considered
+    uncertain and both keys are still returned.
+    """
+    if not species_model_available():
+        return None
+    try:
+        _load_species()
+        size = _sp_meta.get("image_size", 224)
+        img = pil_image.resize((size, size), Image.BILINEAR)
+        x = np.array(img, dtype="float32")[np.newaxis]        # raw 0-255
+        name = _sp_session.get_inputs()[0].name
+        sigmoid = float(_sp_session.run(None, {name: x})[0][0][0])  # 0=cat 1=dog
+        species  = "dog" if sigmoid >= _sp_meta.get("threshold", 0.5) else "cat"
+        conf = sigmoid if species == "dog" else 1.0 - sigmoid
+        return {"species": species, "confidence": round(conf, 3)}
+    except Exception as exc:
+        log.warning("Species detection failed: %s", exc)
+        return None
 
 
 def predict(pil_image: Image.Image) -> dict:

@@ -1,0 +1,9 @@
+{
+  "classes": [
+    "cat",
+    "dog"
+  ],
+  "threshold": 0.5,
+  "image_size": 224,
+  "note": "0=cat 1=dog sigmoid output. Trained on Oxford-IIIT Pet Dataset (99.2pct val accuracy)."
+}

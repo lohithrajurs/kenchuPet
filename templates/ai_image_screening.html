@@ -45,10 +45,10 @@
         </label>
         <div class="file-row">
           <label class="btn alt" for="file">Choose photo</label>
-          <label class="btn alt" for="camera">Take photo</label>
+          <button class="btn alt" type="button" id="camera-btn">Take photo</button>
         </div>
         <input class="visually-hidden" type="file" id="file" accept="image/jpeg,image/png,image/webp">
-        <input class="visually-hidden" type="file" id="camera" accept="image/*" capture="environment">
+        <input class="visually-hidden" type="file" id="camera-fallback" accept="image/*" capture="environment">
         <p class="muted">JPEG, PNG or WebP, up to {{ max_mb }} MB. Good light, in focus, affected area filling the frame.</p>
       </div>
       <div class="preview-box" id="preview" aria-live="polite">No photo chosen</div>
@@ -73,11 +73,30 @@
   <section id="result" class="card result" aria-live="polite" aria-busy="false" hidden></section>
 
   <section class="card">
-    <h2>Your recent screenings</h2>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+      <h2 style="margin:0">Your recent screenings</h2>
+      <button class="btn alt" id="clear-history-btn" type="button" style="font-size:13px;padding:6px 14px;min-height:36px;">Clear all</button>
+    </div>
     <div id="history"><p class="muted">Loading…</p></div>
   </section>
 
   <p class="muted">Screening cannot confirm or rule out a condition. If your pet seems unwell, <a href="{{ url_for('consult') }}">book a vet consultation</a>.</p>
 </div>
+
+<!-- Camera capture modal -->
+<div id="camera-modal" class="camera-overlay" hidden aria-modal="true" role="dialog" aria-label="Camera">
+  <div class="camera-box">
+    <p class="camera-hint">Point the camera at the area you want to check, then press Capture.</p>
+    <div class="camera-video-wrap">
+      <video id="camera-video" autoplay playsinline muted></video>
+    </div>
+    <div class="camera-controls">
+      <button class="btn" id="camera-capture" type="button">Capture photo</button>
+      <button class="btn alt" id="camera-cancel"  type="button">Cancel</button>
+    </div>
+    <canvas id="camera-canvas" hidden></canvas>
+  </div>
+</div>
+
 <script src="{{ url_for('static', filename='js/image-screening.js') }}" defer></script>
 {% endblock %}
