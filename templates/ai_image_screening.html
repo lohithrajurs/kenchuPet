@@ -7,11 +7,23 @@
       <h1>Photo health check</h1>
       <p class="muted">Upload a clear photo of the area you are worried about. The result is a cautious visual check, not a diagnosis.</p>
     </div>
-    {% if model_ready %}<span class="offline-badge">📶 Offline model ready</span>{% endif %}
+    {% if model_ready and not model_is_demo %}
+      <span class="offline-badge">✅ Trained model active</span>
+    {% elif model_ready and model_is_demo %}
+      <span class="offline-badge demo-badge">⚠ Demo model active</span>
+    {% endif %}
   </section>
 
-  {% if not model_ready %}
-  <p class="notice">The image model is not fully trained yet. Photos are checked for quality only.
+  {% if model_is_demo %}
+  <div class="notice warning-banner" role="alert">
+    <strong>Demo model active — results are not meaningful.</strong>
+    The current model uses random weights and cannot assess your pet's photo.
+    All predictions shown are placeholder values only.
+    To enable real screening, follow <code>training/README.md</code> and run
+    <code>training\auto_train.bat</code> (Windows) or <code>bash training/auto_train.sh</code> (Mac/Linux).
+  </div>
+  {% elif not model_ready %}
+  <p class="notice">The image model is not configured. Photos are checked for quality only.
     See <code>training/README.md</code> to train and enable the model.</p>
   {% endif %}
 

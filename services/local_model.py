@@ -36,6 +36,23 @@ def model_available():
     return os.path.isfile(_ONNX_PATH) and os.path.isfile(_META_PATH)
 
 
+def is_demo_model():
+    """Return True if the loaded model is the random-weight smoke-test, not a trained model.
+
+    Checks the model_version field in metadata.json.  Any version starting with
+    'smoke-test' is treated as the placeholder model that was shipped with the app
+    before real training data was collected.
+    """
+    if not model_available():
+        return False
+    try:
+        with open(_META_PATH, encoding="utf-8") as f:
+            meta = json.load(f)
+        return meta.get("model_version", "").startswith("smoke-test")
+    except Exception:
+        return False
+
+
 def _load():
     global _session, _meta
     if _session is not None:

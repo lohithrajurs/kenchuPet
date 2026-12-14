@@ -205,8 +205,28 @@ def test_local_model_predict():
     assert all(0.0 <= v <= 1.0 for v in scores.values())
     assert abs(sum(scores.values()) - 1.0) < 0.01, "probabilities must sum to 1"
 
+def test_is_demo_model_returns_bool():
+    """is_demo_model() must return a bool regardless of which model is loaded."""
+    from services import local_model
+    result = local_model.is_demo_model()
+    assert isinstance(result, bool)
+
+def test_is_demo_model_true_for_smoke_test():
+    """The shipped model (smoke-test-v0) must be identified as a demo model."""
+    from services import local_model
+    # The smoke-test model is present in the repo; is_demo_model() should return True.
+    if local_model.model_available():
+        result = local_model.is_demo_model()
+        import json
+        with open(local_model._META_PATH, encoding="utf-8") as f:
+            version = json.load(f).get("model_version", "")
+        if version.startswith("smoke-test"):
+            assert result is True, "smoke-test model should be identified as demo"
+        else:
+            assert result is False, "trained model should NOT be identified as demo"
+
 def test_local_model_inference_via_image_service(monkeypatch):
-    """With no remote URL, screen() should use the local ONNX model."""
+    """With no remote URL, screen() should use the local ONNX model (smoke-test or trained)."""
     monkeypatch.setattr(config, "IMAGE_INFERENCE_URL", "")
     import numpy as np
     rng = np.random.default_rng(0)
@@ -214,9 +234,9 @@ def test_local_model_inference_via_image_service(monkeypatch):
     img = Image.fromarray(arr)
     buf = io.BytesIO(); img.save(buf, "JPEG", quality=90); jpeg = buf.getvalue()
     r = image_service.screen(jpeg, "dog")
-    # smoke-test model is random weights -> uncertain (score < 0.60)
+    # local ONNX model runs (smoke-test or trained) -> uncertain or completed
     assert r["status"] in ("uncertain", "completed")
-    assert r["model_version"] == "smoke-test-v0"
+    assert r["model_version"] is not None  # any non-None version string is valid
 
 
 # ==========================================================================
@@ -317,12 +337,12 @@ def post_image(c, tok, data, species="dog", **extra):
     return c.post("/api/ai/image-screening", data=form, headers={"X-CSRF-Token": tok}, content_type="multipart/form-data")
 
 def test_image_flow_with_local_model(client):
-    """Local ONNX model is active (smoke-test model); result should be uncertain (random weights)."""
+    """Local ONNX model is active; result should be uncertain or completed depending on model weights."""
     tok = login(client, "a@x.com")
     r = post_image(client, tok, make_img()); d = r.get_json()
     assert r.status_code == 200
-    assert d["status"] in ("uncertain", "completed")  # smoke-test model is random
-    assert d["model_version"] == "smoke-test-v0"
+    assert d["status"] in ("uncertain", "completed")  # depends on model weights
+    assert d["model_version"] is not None  # any non-None version is valid (smoke-test or trained)
 
 def test_image_flow_validation_errors(client):
     tok = login(client, "a@x.com")

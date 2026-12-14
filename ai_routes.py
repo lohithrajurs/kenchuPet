@@ -114,9 +114,10 @@ def init_ai(app, db_path, get_db):
     def image_screening():
         from services import local_model
         _model_ready = local_model.model_available() or bool(config.IMAGE_INFERENCE_URL)
+        _model_is_demo = local_model.is_demo_model()
         return render_template("ai_image_screening.html", pets=my_pets(), signs=safety.EMERGENCY_SIGNS,
                                max_mb=config.MAX_IMAGE_MB, store_images=config.STORE_IMAGES,
-                               model_ready=_model_ready)
+                               model_ready=_model_ready, model_is_demo=_model_is_demo)
 
     # ---- chat ----------------------------------------------------------------
     @bp.post("/api/ai/chat")
