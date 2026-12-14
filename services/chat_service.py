@@ -158,8 +158,21 @@ def _nav_reply(key, pet):
 def _triage(notes, message, pet):
     """Determine urgency and compose a reply from FAQ notes."""
     name = _pet_name(pet)
-    text = "\n\n".join(n["answer"] for n in notes[:2])
-    # Check if the question mentions symptoms for a while (may need sooner attention).
+    # Build answer: use top 2 notes, avoid repeating very similar content
+    answers = []
+    seen_text = []
+    for note in notes[:2]:
+        a = note["answer"].strip()
+        # Skip if >60% of this answer is already covered
+        if any(len(set(a.split()) & set(prev.split())) / max(len(a.split()), 1) > 0.6
+               for prev in seen_text):
+            continue
+        answers.append(a)
+        seen_text.append(a)
+
+    text = "\n\n".join(answers) if answers else notes[0]["answer"]
+
+    # Urgency assessment
     urgent = bool(_URGENT_WORDS.search(message))
     dur = _DURATION.search(message)
     duration_days = None
@@ -171,7 +184,7 @@ def _triage(notes, message, pet):
     prefix = ""
     if urgent or (duration_days and duration_days >= 2):
         urgency = "soon"
-        prefix = f"Since this has been going on for a while, it is worth seeing a vet soon. "
+        prefix = "Since this has been going on for a while, it is worth seeing a vet soon. "
 
     if pet:
         display = f"{name} ({pet['pet_type'].lower()})"
@@ -188,22 +201,22 @@ def _offline_answer(message, history, pet):
 
     # --- intent: greeting ---
     if _GREET.match(message.strip()):
-        return _greet_reply(pet), "routine", "intent"
+        return _greet_reply(pet), "routine", "intent", []
 
     # --- intent: thanks / acknowledgement ---
     if _THANKS.match(message.strip()):
-        return "You're welcome! Let me know if you have any other questions about your pet.", "routine", "intent"
+        return "You're welcome! Let me know if you have any other questions about your pet.", "routine", "intent", []
 
     # --- intent: capabilities ---
     if _HELP.search(message):
-        return _help_reply(pet), "routine", "intent"
+        return _help_reply(pet), "routine", "intent", []
 
     # --- intent: navigation ---
     for key, pat in _NAV.items():
         if pat.search(message):
             reply = _nav_reply(key, pet)
             if reply:
-                return reply, "routine", "intent"
+                return reply, "routine", "intent", []
 
     # --- context: continue from last turn if very short ---
     effective_query = message
@@ -213,22 +226,22 @@ def _offline_answer(message, history, pet):
             effective_query = last_user + " " + message
 
     species = knowledge.detect_species(effective_query, pet["pet_type"] if pet else None)
-    notes = knowledge.search(effective_query, species, min_score=5.0)
+    notes = knowledge.search(effective_query, species, min_score=6.5)
 
     if notes:
         reply, urgency = _triage(notes, effective_query, pet)
-        return reply, urgency, "faq"
+        return reply, urgency, "faq", notes
 
     # --- no match ---
-    return safety.NO_ANSWER_REPLY, "routine", "no_match"
+    return safety.NO_ANSWER_REPLY, "routine", "no_match", []
 
 
 # ---- public API -----------------------------------------------------------
 
 def answer(message, history=None, pet=None):
-    """Return {reply, urgency, disclaimer, source}. Never raises for provider problems."""
+    """Return {reply, urgency, disclaimer, source, follow_up}. Never raises for provider problems."""
     history = history or []
-    base = {"disclaimer": safety.DISCLAIMER}
+    base = {"disclaimer": safety.DISCLAIMER, "follow_up": []}
 
     # Safety rules always run first, regardless of mode.
     if safety.is_emergency(message):
@@ -248,10 +261,19 @@ def answer(message, history=None, pet=None):
                 raise ValueError("empty reply")
             if safety.output_is_unsafe(text):
                 return {**base, "reply": safety.MEDICATION_REPLY, "urgency": "routine", "source": "output_filter"}
-            return {**base, "reply": text[:2500], "urgency": "routine", "source": "model"}
+            follow_up = knowledge.related_questions(notes,
+                                                    pet["pet_type"].lower() if pet else None, n=3)
+            return {**base, "reply": text[:2500], "urgency": "routine",
+                    "source": "model", "follow_up": follow_up}
         except Exception as exc:
             log.warning("LLM call failed: %s", type(exc).__name__)
             # fall through to offline engine
 
-    reply, urgency, source = _offline_answer(message, history, pet)
-    return {**base, "reply": reply, "urgency": urgency, "source": source}
+    reply, urgency, source, notes = _offline_answer(message, history, pet)
+    # Build follow-up suggestions from the retrieved notes
+    follow_up: list[str] = []
+    if source == "faq" and notes:
+        sp = knowledge.detect_species(message, pet["pet_type"] if pet else None)
+        follow_up = knowledge.related_questions(notes, sp, n=3)
+    return {**base, "reply": reply, "urgency": urgency, "source": source,
+            "follow_up": follow_up}

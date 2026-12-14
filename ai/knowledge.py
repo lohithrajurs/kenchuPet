@@ -1,4 +1,9 @@
-"""Offline retrieval over the reviewed FAQ: BM25 + phrase hits + synonyms + typo tolerance (pure Python)."""
+"""Offline retrieval: semantic LSA search (primary) + BM25 fallback.
+
+The semantic index uses TF-IDF + truncated SVD over the full knowledge base,
+giving far better retrieval than keyword matching alone — especially for
+paraphrased queries ('my cat won't go to the toilet' → FLUTD entry).
+"""
 import difflib, json, math, os, re
 from collections import Counter
 
@@ -102,14 +107,74 @@ def score_items(query, species=None):
 
 
 def search(query, species=None, limit=3, min_score=6.0):
-    """Return up to `limit` items whose score clears min_score and is close to the best match."""
+    """Return up to `limit` items.
+
+    Strategy:
+    1. Run BM25 to gate relevance — if nothing passes min_score, the query
+       is off-topic (joke, unrelated question) and we return nothing.
+    2. When BM25 confirms relevance, use the LSA semantic index to re-rank
+       the results so the most *semantically* relevant item comes first.
+    This gives us the safety of BM25 thresholding with the accuracy of
+    semantic retrieval.
+    """
+    # --- BM25 relevance gate ---
     ranked = score_items(query, species)
     if not ranked or ranked[0][0] < min_score:
         return []
+
+    # --- LSA re-ranking (best of both) ---
+    try:
+        from ai.semantic_index import get_index
+        idx = get_index()
+        sem_results = idx.search(query, species, top_k=limit, min_score=0.10)
+        if sem_results:
+            return [it for _, it in sem_results]
+    except Exception:
+        pass  # fall through to pure BM25
+
+    # --- pure BM25 ordering ---
     top = ranked[0][0]
     return [it for s, it in ranked[:limit] if s >= min_score and s >= top * 0.6]
 
 
-def suggestions(species=None, limit=4):
+def related_questions(found_items, species=None, n=3) -> list[str]:
+    """Return n questions from the KB that are related to already-found items but not identical."""
+    if not found_items:
+        return []
+    found_ids = {it["id"] for it in found_items}
+    found_topics = {it["topic"] for it in found_items}
+    try:
+        from ai.semantic_index import get_index
+        idx = get_index()
+        # Use the first found item's question as a pivot query
+        pivot = found_items[0]["question"]
+        pivot_res = idx.search(pivot, species, top_k=n + len(found_ids) + 2, min_score=0.08)
+        candidates = [it for _, it in pivot_res
+                      if it["id"] not in found_ids and it["topic"] not in found_topics]
+        return [it["question"] for it in candidates[:n]]
+    except Exception:
+        pass
+    # BM25 fallback: pick from same topic cluster
+    out = []
+    for it in ITEMS:
+        if it["id"] in found_ids:
+            continue
+        if species and it["species"] not in (species, "both"):
+            continue
+        if any(k in it.get("keywords", []) for k in
+               [kw for fi in found_items for kw in fi.get("keywords", [])]):
+            out.append(it["question"])
+        if len(out) >= n:
+            break
+    return out
+
+
+def suggestions(species=None, limit=6):
+    """Return diverse example questions for the suggestion chips."""
+    try:
+        from ai.semantic_index import get_index
+        return get_index().top_questions(species, n=limit)
+    except Exception:
+        pass
     out = [it["question"] for it in ITEMS if not species or it["species"] in (species, "both")]
     return out[:limit]

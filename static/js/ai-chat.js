@@ -8,6 +8,7 @@
   const counter = document.getElementById('counter');
   const emergency = document.getElementById('emergency');
   const suggestions = document.getElementById('suggestions');
+  const followUpRow = document.getElementById('follow-up-row');
   const maxChars = parseInt(chat.dataset.max, 10) || 1000;
   let conversationId = chat.dataset.conversationId ? parseInt(chat.dataset.conversationId, 10) : null;
   let busy = false;
@@ -38,7 +39,17 @@
         const p = document.createElement('p');
         lines.forEach(function (l, i) {
           if (i) p.appendChild(document.createElement('br'));
-          p.appendChild(document.createTextNode(l));
+          // Bold text wrapped in ** **
+          const parts = l.split(/\*\*([^*]+)\*\*/g);
+          parts.forEach(function(part, idx) {
+            if (idx % 2 === 1) {
+              const b = document.createElement('strong');
+              b.textContent = part;
+              p.appendChild(b);
+            } else {
+              p.appendChild(document.createTextNode(part));
+            }
+          });
         });
         el.appendChild(p);
       }
@@ -72,12 +83,38 @@
 
   function setBusy(v) { busy = v; sendBtn.disabled = v; log.setAttribute('aria-busy', String(v)); }
 
+  // ---- Follow-up suggestion chips shown after each assistant answer ----
+  function showFollowUp(questions) {
+    if (!followUpRow || !questions || !questions.length) {
+      if (followUpRow) followUpRow.hidden = true;
+      return;
+    }
+    followUpRow.textContent = '';
+    const label = document.createElement('span');
+    label.className = 'followup-label';
+    label.textContent = 'Related:';
+    followUpRow.appendChild(label);
+    questions.slice(0, 3).forEach(function (q) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip followup-chip';
+      btn.textContent = q;
+      btn.addEventListener('click', function () {
+        followUpRow.hidden = true;
+        send(q);
+      });
+      followUpRow.appendChild(btn);
+    });
+    followUpRow.hidden = false;
+  }
+
   async function send(text, isRetry) {
     if (busy) return;
     text = text.trim();
     if (!text) return;
     if (!isRetry) addMessage('user', text);
     suggestions.hidden = true;
+    if (followUpRow) followUpRow.hidden = true;
     input.value = ''; updateCounter();
     setBusy(true);
     const typing = document.createElement('div');
@@ -99,9 +136,23 @@
       const isEmergency = data.urgency === 'emergency';
       emergency.hidden = !isEmergency;
       const el = addMessage('assistant', data.reply, { emergency: isEmergency });
+
+      // Urgency badge
+      if (data.urgency === 'soon') {
+        const badge = document.createElement('span');
+        badge.className = 'urgency-badge';
+        badge.textContent = 'Consider seeing a vet soon';
+        el.appendChild(badge);
+      }
+
       const meta = document.createElement('span');
       meta.className = 'meta'; meta.textContent = data.disclaimer;
       el.appendChild(meta);
+
+      // Follow-up related questions
+      if (!isEmergency && data.follow_up && data.follow_up.length) {
+        showFollowUp(data.follow_up);
+      }
     } catch (e) {
       typing.remove();
       showError('Could not reach PawLife. Check your internet connection. If your pet needs urgent care, contact a vet directly.', text);
@@ -121,12 +172,13 @@
     conversationId = null;
     log.textContent = '';
     emergency.hidden = true;
+    if (followUpRow) followUpRow.hidden = true;
     suggestions.hidden = false;
     greet();
   }
 
   function greet() {
-    addMessage('assistant', 'Hi! I can help with general dog and cat care. What would you like to know?');
+    addMessage('assistant', 'Hi! I can help with general dog and cat care — health, nutrition, behaviour, and more. What would you like to know?');
   }
 
   sendBtn.addEventListener('click', function () { send(input.value); });

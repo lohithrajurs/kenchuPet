@@ -155,7 +155,8 @@ def init_ai(app, db_path, get_db):
         db.execute("UPDATE ai_conversations SET updated_at=? WHERE id=?", (_now(), conv_id))
         db.commit()
         return jsonify({"reply": result["reply"], "urgency": result["urgency"],
-                        "disclaimer": result["disclaimer"], "conversation_id": conv_id})
+                        "disclaimer": result["disclaimer"], "conversation_id": conv_id,
+                        "follow_up": result.get("follow_up", [])})
 
     # ---- image screening -----------------------------------------------------
     @bp.post("/api/ai/image-screening")

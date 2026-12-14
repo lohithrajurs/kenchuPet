@@ -90,6 +90,16 @@
 .pet-ai-chip{display:flex;align-items:center;gap:8px;padding:7px 12px;background:var(--panel-soft);border:1px solid var(--line);border-radius:14px;flex-wrap:wrap}
 @media (max-width:600px){.ai-cta-row{grid-template-columns:1fr}}
 
+/* ---- Follow-up related question chips ---- */
+.follow-up-row{background:var(--panel-soft);border-top:1px solid var(--line);padding:8px 16px;gap:8px;flex-wrap:wrap;align-items:center}
+.follow-up-row[hidden]{display:none}
+.followup-label{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;margin-right:2px}
+.followup-chip{font-size:13px;padding:6px 12px;border-radius:999px;min-height:36px;border:1px solid var(--teal);color:var(--teal-deep);background:var(--panel);font-weight:600;cursor:pointer}
+.followup-chip:hover{background:var(--teal);color:var(--button-text)}
+/* Urgency badge */
+.urgency-badge{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#fff4e0;color:#7a4e00;border:1px solid #f0c060}
+.dark-mode .urgency-badge{background:#3d2f00;color:#ffd97a;border-color:#9a7a20}
+
 /* ---- Camera capture modal ---- */
 .camera-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:16px}
 .camera-overlay[hidden]{display:none}
