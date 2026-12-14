@@ -106,8 +106,11 @@ def init_ai(app, db_path, get_db):
         if conv:
             msgs = [dict(r) for r in db.execute(
                 "SELECT role, content FROM ai_messages WHERE conversation_id=? ORDER BY id", (conv["id"],))]
+        # ?prefill= comes from "Ask AI about this result" on the image screening page
+        prefill = request.args.get("prefill", "")[:500]
         return render_template("ai_assistant.html", pets=my_pets(), conversation_id=conv["id"] if conv else None,
-                               messages=msgs, max_chars=config.CHAT_MAX_CHARS, llm_ready=chat_service.llm_configured())
+                               messages=msgs, max_chars=config.CHAT_MAX_CHARS,
+                               llm_ready=chat_service.llm_configured(), prefill=prefill)
 
     @bp.get("/ai/image-screening")
     @page

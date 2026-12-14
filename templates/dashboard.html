@@ -19,7 +19,7 @@
     <span>💝</span>
     <div>
       <h3>Open requests</h3>
-      <p>{{ reqs|length }} active donation requests.</p>
+      <p>{{ reqs|length }} active donation request{% if reqs|length != 1 %}s{% endif %}.</p>
     </div>
   </div>
   <div class="feature-box">
@@ -48,7 +48,7 @@
     <div class="visual-overlay">
       <span class="eyebrow light">Healthy pets</span>
       <h3>Care that keeps tails wagging.</h3>
-      <p>Stay on top of your pet’s health, needs, and support network.</p>
+      <p>Stay on top of your pet's health, needs, and support network.</p>
     </div>
   </div>
 </div>
@@ -59,21 +59,43 @@
     <a class="ai-cta-box" href="{{ url_for('ai.assistant') }}">
       <span class="ai-cta-icon">💬</span>
       <strong>Pet-care assistant</strong>
-      <p class="muted">Ask about feeding, symptoms, vaccines, and more. Works fully offline.</p>
+      <p class="muted">Ask about feeding, symptoms, vaccines, behaviour, and more. Works fully offline.</p>
     </a>
     <a class="ai-cta-box" href="{{ url_for('ai.image_screening') }}">
       <span class="ai-cta-icon">📷</span>
       <strong>Photo health check</strong>
-      <p class="muted">Upload a photo of a skin area, eye or ear for a cautious visual screening.</p>
+      <p class="muted">Upload a photo of a skin area, eye, or ear for a cautious visual screening.</p>
     </a>
   </div>
+
   {% if dogs %}
-  <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;">
+  <div style="margin-top:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;">
     {% for pet in dogs %}
-    <div class="pet-ai-chip">
-      <span class="muted" style="font-size:13px;">{{ pet['name'] }} ({{ pet['pet_type'] }})</span>
-      <a class="btn" href="{{ url_for('ai.assistant') }}?pet={{ pet['id'] }}" style="padding:5px 12px;font-size:13px;min-height:36px;margin-top:0;">Ask AI</a>
-      <a class="btn alt" href="{{ url_for('ai.image_screening') }}?pet={{ pet['id'] }}" style="padding:5px 12px;font-size:13px;min-height:36px;margin-top:0;">Check photo</a>
+    {% set sc = last_screenings.get(pet['id']) %}
+    <div class="pet-dash-card">
+      <div class="pet-dash-head">
+        <span class="pet-avatar-sm">{{ '🐶' if pet['pet_type']|lower == 'dog' else '🐱' if pet['pet_type']|lower == 'cat' else '🐾' }}</span>
+        <div>
+          <strong>{{ pet['name'] }}</strong>
+          <span class="pet-badge" style="font-size:11px;">{{ pet['pet_type'] }}</span>
+        </div>
+      </div>
+      {% if sc %}
+      <div class="pet-last-screening">
+        <span class="dash-sc-label">Last check:</span>
+        <span class="dash-sc-status dash-sc-{{ sc.status }}">{{ sc.status.replace('_',' ')|title }}</span>
+        {% if sc.predicted_category %}
+        <span class="dash-sc-cond">{{ sc.predicted_category.replace('_',' ') }}</span>
+        {% endif %}
+        <span class="dash-sc-date muted">{{ sc.created_at[:10] if sc.created_at else '' }}</span>
+      </div>
+      {% else %}
+      <p class="muted" style="font-size:12px;margin:4px 0 8px;">No photo check yet.</p>
+      {% endif %}
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn" href="{{ url_for('ai.assistant') }}?pet={{ pet['id'] }}" style="padding:5px 12px;font-size:13px;min-height:34px;margin-top:0;">💬 Ask AI</a>
+        <a class="btn alt" href="{{ url_for('ai.image_screening') }}?pet={{ pet['id'] }}" style="padding:5px 12px;font-size:13px;min-height:34px;margin-top:0;">📷 Check photo</a>
+      </div>
     </div>
     {% endfor %}
   </div>
@@ -90,12 +112,13 @@
         <p class="muted">{{ appt['day'] }} · {{ appt['slot'] }}</p>
       </div>
     {% else %}
-      <p class="muted">No appointments booked yet.</p>
+      <p class="muted">No appointments booked yet. <a href="{{ url_for('consult') }}">Book one</a>.</p>
     {% endfor %}
+    {% if appts %}<a class="link-btn" href="{{ url_for('consult') }}">View all</a>{% endif %}
   </div>
 
   <div class="card">
-    <h3>Open requests</h3>
+    <h3>Open blood donation requests</h3>
     {% for r in reqs %}
       <div class="request-card card" style="margin-bottom:10px;">
         <div class="appointment-meta"><strong>{{ r['pet_type'] or 'Dog' }} · {{ r['blood'] }}</strong><span class="tag {{ 'red' if r['urgency']=='Urgent' else 'orange' }}">{{ r['urgency'] }}</span></div>
@@ -104,6 +127,7 @@
     {% else %}
       <p class="muted">No open requests right now.</p>
     {% endfor %}
+    <a class="link-btn" href="{{ url_for('blood_requests') }}">See all requests</a>
   </div>
 </div>
 {% endblock %}

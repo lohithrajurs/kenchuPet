@@ -136,7 +136,20 @@ def dashboard():
     mydogs = db().execute("SELECT * FROM dogs WHERE user_id=? ORDER BY id DESC", (g.user["id"],)).fetchall()
     open_reqs = db().execute("SELECT * FROM requests WHERE status='open' ORDER BY id DESC LIMIT 3").fetchall()
     appts = db().execute("SELECT appointments.*, dogs.name dog FROM appointments JOIN dogs ON dogs.id=dog_id WHERE appointments.user_id=? ORDER BY day DESC LIMIT 3", (g.user["id"],)).fetchall()
-    return render_template("dashboard.html", dogs=mydogs, reqs=open_reqs, appts=appts)
+    # Last AI screening per pet for dashboard health cards
+    last_screenings = {}
+    try:
+        rows = db().execute(
+            "SELECT pet_id, status, predicted_category, model_score, created_at "
+            "FROM ai_image_analyses WHERE user_id=? AND pet_id IS NOT NULL ORDER BY id DESC",
+            (g.user["id"],)).fetchall()
+        for row in rows:
+            if int(row["pet_id"]) not in last_screenings:
+                last_screenings[int(row["pet_id"])] = dict(row)
+    except Exception:
+        pass
+    return render_template("dashboard.html", dogs=mydogs, reqs=open_reqs, appts=appts,
+                           last_screenings=last_screenings)
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
@@ -190,6 +203,52 @@ def dogs():
     rows = db().execute("SELECT * FROM dogs WHERE user_id=?", (g.user["id"],)).fetchall()
     return render_template("dogs.html", dogs=[(d, eligibility(d), potential_donor(d)) for d in rows],
                            pet_types=PET_TYPES, canine_blood=CANINE_BLOOD_TYPES, feline_blood=FELINE_BLOOD_TYPES)
+
+@app.post("/dogs/<int:pet_id>/delete")
+@login_required
+def delete_pet(pet_id):
+    pet = db().execute("SELECT * FROM dogs WHERE id=? AND user_id=?", (pet_id, g.user["id"])).fetchone()
+    if not pet:
+        flash("Pet not found."); return redirect(url_for("dogs"))
+    db().execute("DELETE FROM dogs WHERE id=?", (pet_id,))
+    db().commit()
+    flash(f"{pet['name']} has been removed.")
+    return redirect(url_for("dogs"))
+
+
+@app.route("/dogs/<int:pet_id>/edit", methods=["GET", "POST"])
+@login_required
+def edit_pet(pet_id):
+    pet = db().execute("SELECT * FROM dogs WHERE id=? AND user_id=?", (pet_id, g.user["id"])).fetchone()
+    if not pet:
+        flash("Pet not found."); return redirect(url_for("dogs"))
+    if request.method == "POST":
+        f = request.form
+        pet_type = (f.get("pet_type") or pet["pet_type"]).strip()[:60]
+        name = f.get("name", pet["name"]).strip()
+        breed = f.get("breed", pet["breed"]).strip()
+        try:
+            age = int(f.get("age", pet["age"]))
+            weight = float(f.get("weight", pet["weight"]))
+            blood = f.get("blood", pet["blood"]).strip()[:100]
+            if not name or not breed or age < 0 or weight <= 0 or not valid_blood_type(pet_type, blood):
+                raise ValueError
+            donation_date = f.get("last_donation") or None
+            if donation_date:
+                dt.date.fromisoformat(donation_date)
+        except (KeyError, TypeError, ValueError):
+            flash("Check the pet details. Dogs and cats need a listed blood type.")
+            return redirect(url_for("edit_pet", pet_id=pet_id))
+        db().execute(
+            "UPDATE dogs SET pet_type=?,name=?,breed=?,age=?,weight=?,blood=?,vaccinated=?,healthy=?,last_donation=?,vet_cleared=? WHERE id=?",
+            (pet_type, name, breed, age, weight, blood,
+             int("vaccinated" in f), int("healthy" in f), donation_date, int("vet_cleared" in f), pet_id))
+        db().commit(); flash(f"{name} updated."); return redirect(url_for("dogs"))
+    return render_template("dogs.html", dogs=[(d, eligibility(d), potential_donor(d))
+                                              for d in db().execute("SELECT * FROM dogs WHERE user_id=?", (g.user["id"],)).fetchall()],
+                           pet_types=PET_TYPES, canine_blood=CANINE_BLOOD_TYPES, feline_blood=FELINE_BLOOD_TYPES,
+                           edit_pet=dict(pet))
+
 
 @app.route("/requests", methods=["GET", "POST"])
 def blood_requests():

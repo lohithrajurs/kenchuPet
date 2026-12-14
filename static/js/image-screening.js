@@ -157,6 +157,39 @@
   // ================================================================
   // Render analysis result
   // ================================================================
+
+  // Colour for each condition class
+  var classColors = {
+    normal_appearance: '#1f9d69',
+    skin_irritation:   '#d97706',
+    wound_lesion:      '#dc2626',
+    eye_abnormality:   '#7c3aed',
+    ear_abnormality:   '#0284c7'
+  };
+
+  function renderConfidenceBars(allScores) {
+    if (!allScores || !allScores.length) return null;
+    const wrap = el('div', null, 'confidence-wrap');
+    const heading = el('p', 'Confidence breakdown', 'confidence-heading');
+    wrap.appendChild(heading);
+    allScores.forEach(function (item) {
+      const pct = Math.round(item.score * 100);
+      const row = el('div', null, 'conf-row');
+      const lbl = el('span', item.label, 'conf-label');
+      const track = el('div', null, 'conf-track');
+      const fill  = el('div', null, 'conf-fill');
+      fill.style.width = pct + '%';
+      fill.style.background = classColors[item.key] || 'var(--teal)';
+      const pctEl = el('span', pct + '%', 'conf-pct');
+      track.appendChild(fill);
+      row.appendChild(lbl);
+      row.appendChild(track);
+      row.appendChild(pctEl);
+      wrap.appendChild(row);
+    });
+    return wrap;
+  }
+
   function renderResult(d) {
     resultBox.textContent = '';
     resultBox.hidden = false;
@@ -168,31 +201,67 @@
       resultBox.appendChild(warn);
     }
 
-    const title = {
-      completed:        'Screening result',
-      uncertain:        'Unable to assess confidently',
-      unable_to_assess: 'Unable to assess this photo',
-      unavailable:      'Analysis unavailable'
-    }[d.status] || 'Result';
-    resultBox.appendChild(el('h2', title));
+    const statusMeta = {
+      completed:        { title: 'Screening result', cls: 'status-completed' },
+      uncertain:        { title: 'Uncertain result', cls: 'status-uncertain' },
+      unable_to_assess: { title: 'Unable to assess this photo', cls: 'status-unable' },
+      unavailable:      { title: 'Analysis unavailable', cls: 'status-unavailable' }
+    };
+    const meta = statusMeta[d.status] || { title: 'Result', cls: '' };
+
+    // Status badge row
+    const statusRow = el('div', null, 'result-status-row');
+    statusRow.appendChild(el('h2', meta.title));
+    const badge = el('span', d.status.replace(/_/g, ' '), 'result-badge ' + meta.cls);
+    statusRow.appendChild(badge);
+    resultBox.appendChild(statusRow);
 
     if (d.status === 'completed') {
-      resultBox.appendChild(el('p', 'The photo may show: ' + d.category_label + '.'));
-      resultBox.appendChild(el('span',
-        'Model score: ' + d.model_score.toFixed(2) + ' (a model score, not the chance your pet has a disease)',
-        'score muted'));
-      if (d.next_step) resultBox.appendChild(el('p', d.next_step));
+      const condBox = el('div', null, 'condition-box');
+      const condLabel = el('p', null, 'condition-label');
+      condLabel.innerHTML = 'The photo may show: <strong>' + d.category_label + '</strong>.';
+      condBox.appendChild(condLabel);
+      resultBox.appendChild(condBox);
+      if (d.next_step) {
+        const ns = el('div', null, 'next-step-box');
+        ns.appendChild(el('p', d.next_step));
+        resultBox.appendChild(ns);
+      }
     } else {
       resultBox.appendChild(el('p', d.message));
-      if (d.status === 'uncertain' || d.status === 'unable_to_assess')
-        resultBox.appendChild(el('p', 'This does not mean nothing is wrong. If you are worried, ask a vet.'));
+      if (d.status === 'uncertain' || d.status === 'unable_to_assess') {
+        const note = el('p', 'This does not mean nothing is wrong. If you are worried, ask a vet.', 'muted');
+        resultBox.appendChild(note);
+      }
     }
-    if (d.status === 'completed') resultBox.appendChild(el('p', d.disclaimer, 'muted'));
 
+    // Confidence bars (shown when model ran)
+    if (d.all_scores && d.all_scores.length && d.status !== 'unable_to_assess' && d.status !== 'unavailable') {
+      const bars = renderConfidenceBars(d.all_scores);
+      if (bars) resultBox.appendChild(bars);
+    }
+
+    if (d.status === 'completed') {
+      resultBox.appendChild(el('p', d.disclaimer || '', 'muted'));
+    }
+
+    // Action buttons
     const actions = el('div', null, 'result-actions');
     const book = el('a', 'Book a vet consultation', 'btn');
-    book.href = '/consult';
+    book.href = '/consult'; book.style.marginRight = '8px';
     actions.appendChild(book);
+
+    // "Ask AI about this" cross-link
+    if (d.status === 'completed' && d.predicted_category) {
+      const condName = (d.category_label || d.predicted_category).toLowerCase();
+      const spVal = species.value || '';
+      const question = encodeURIComponent('My ' + (spVal || 'pet') + ' may have ' + condName + '. What should I watch for and do next?');
+      const petVal = pet && pet.value ? '&pet=' + pet.value : '';
+      const askAi = el('a', 'Ask AI about this', 'btn alt');
+      askAi.href = '/ai/assistant?prefill=' + question + petVal;
+      actions.appendChild(askAi);
+    }
+
     resultBox.appendChild(actions);
     resultBox.setAttribute('tabindex', '-1');
     resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -273,20 +342,52 @@
         box.appendChild(el('p', 'No screenings yet. Your results will appear here.', 'muted'));
         return;
       }
+      // Condition colors for history badges
+      var historyColors = {
+        normal_appearance: 'hist-normal',
+        skin_irritation:   'hist-irritation',
+        wound_lesion:      'hist-wound',
+        eye_abnormality:   'hist-eye',
+        ear_abnormality:   'hist-ear'
+      };
+      var statusBadgeClass = {
+        completed:        'hist-badge-done',
+        uncertain:        'hist-badge-uncertain',
+        unable_to_assess: 'hist-badge-unable',
+        unavailable:      'hist-badge-unable'
+      };
+
       items.slice(0, 10).forEach(function (it) {
-        const row = el('div', null, 'history-item');
-        const cat = it.predicted_category ? ' - ' + it.predicted_category.replace(/_/g, ' ') : '';
-        row.appendChild(el('span',
-          it.created_at.replace('T', ' ') + ' | ' + it.species + ' | ' +
-          (labels[it.status] || it.status) + cat));
-        const del = el('button', 'Delete', 'link-btn');
+        const row = el('div', null, 'history-item-card');
+
+        // Left: date + species + status badge
+        const info = el('div', null, 'hist-info');
+        const dateStr = it.created_at ? it.created_at.replace('T', ' ').substring(0, 16) : '';
+        info.appendChild(el('span', dateStr + ' · ' + (it.species || ''), 'hist-date'));
+
+        const statusTxt = labels[it.status] || it.status;
+        const sb = el('span', statusTxt, 'hist-badge ' + (statusBadgeClass[it.status] || ''));
+        info.appendChild(sb);
+
+        if (it.predicted_category) {
+          const catCls = historyColors[it.predicted_category] || '';
+          const cb = el('span', it.predicted_category.replace(/_/g, ' '), 'hist-cond-badge ' + catCls);
+          info.appendChild(cb);
+        }
+
+        row.appendChild(info);
+
+        // Right: delete button
+        const del = el('button', 'Delete', 'link-btn hist-del');
         del.type = 'button';
         del.setAttribute('aria-label', 'Delete screening from ' + it.created_at);
         del.addEventListener('click', async function () {
+          row.style.opacity = '0.4';
           const r = await fetch('/api/ai/history/' + it.id, {
             method: 'DELETE', headers: { 'X-CSRF-Token': csrf }
           });
           if (r.ok || r.status === 404) loadHistory();
+          else row.style.opacity = '1';
         });
         row.appendChild(del);
         box.appendChild(row);

@@ -102,13 +102,20 @@ def _run_remote(jpeg_bytes, species):
 def _build_result(base, scores, model_version):
     top, score = max(scores.items(), key=lambda kv: kv[1])
     base["model_version"] = str(model_version or "")[:60] or None
+    # All class scores sorted descending — used by the front-end confidence bars
+    all_scores = sorted(
+        [{"key": k, "label": CLASSES[k]["label"], "score": round(v, 3)}
+         for k, v in scores.items()],
+        key=lambda x: -x["score"]
+    )
     if score < config.IMAGE_MIN_SCORE:
         return {**base, "status": "uncertain", "model_score": round(score, 3),
+                "all_scores": all_scores,
                 "message": "The model is not confident enough to say what this photo shows. "
                            "Try a clearer, well-lit photo, or book a consultation if you are worried."}
     return {**base, "status": "completed", "predicted_category": top,
             "category_label": CLASSES[top]["label"], "model_score": round(score, 3),
-            "uncertain": False, "next_step": CLASSES[top]["next"],
+            "all_scores": all_scores, "uncertain": False, "next_step": CLASSES[top]["next"],
             "message": "This is an AI visual screening result, not a veterinary diagnosis."}
 
 

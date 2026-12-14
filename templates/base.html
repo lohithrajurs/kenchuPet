@@ -4,21 +4,24 @@
 <title>PawLife</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">{% block head %}{% endblock %}</head>
 <body>
 <div class="app-shell">
-  <aside class="sidebar">
+  <aside class="sidebar" id="sidebar">
     <div class="brand-wrap">
       <a class="logo" href="{{ url_for('home') if not g.user else url_for('dashboard') }}">🐾 PawLife</a>
-      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme">🌙</button>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme">🌙</button>
+        <button id="sidebarClose" class="sidebar-close" type="button" aria-label="Close menu">✕</button>
+      </div>
     </div>
     <nav class="side-nav">
       {% if g.user %}
-        <a href="{{ url_for('dashboard') }}"><span>🏠</span> Dashboard</a>
-        <a href="{{ url_for('blood_requests') }}"><span>💝</span> Donate</a>
-        <a href="{{ url_for('dogs') }}"><span>🐾</span> My pets</a>
-        <a href="{{ url_for('consult') }}"><span>🩺</span> Consult</a>
-        <a href="{{ url_for('ai.assistant') }}"><span>💬</span> AI assistant</a>
-        <a href="{{ url_for('ai.image_screening') }}"><span>📷</span> Image screening</a>
-        <a href="{{ url_for('shop') }}"><span>🛍️</span> Shop</a>
-        <a href="{{ url_for('cart') }}"><span>🛒</span> Cart ({{ cart_count }})</a>
+        <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard' else '' }}"><span>🏠</span> Dashboard</a>
+        <a href="{{ url_for('blood_requests') }}" class="{{ 'active' if request.endpoint == 'blood_requests' else '' }}"><span>💝</span> Donate</a>
+        <a href="{{ url_for('dogs') }}" class="{{ 'active' if request.endpoint in ('dogs','edit_pet') else '' }}"><span>🐾</span> My pets</a>
+        <a href="{{ url_for('consult') }}" class="{{ 'active' if request.endpoint == 'consult' else '' }}"><span>🩺</span> Consult</a>
+        <a href="{{ url_for('ai.assistant') }}" class="{{ 'active' if request.endpoint == 'ai.assistant' else '' }}"><span>💬</span> AI assistant</a>
+        <a href="{{ url_for('ai.image_screening') }}" class="{{ 'active' if request.endpoint == 'ai.image_screening' else '' }}"><span>📷</span> Image screening</a>
+        <a href="{{ url_for('shop') }}" class="{{ 'active' if request.endpoint == 'shop' else '' }}"><span>🛍️</span> Shop</a>
+        <a href="{{ url_for('cart') }}" class="{{ 'active' if request.endpoint == 'cart' else '' }}"><span>🛒</span> Cart ({{ cart_count }})</a>
       {% else %}
         <a href="{{ url_for('home') }}"><span>🏠</span> Home</a>
         <a href="{{ url_for('blood_requests') }}"><span>💝</span> Donate</a>
@@ -30,8 +33,17 @@
       {% if g.user %}<span class="pts">{{ g.user['points'] }} paw points</span><a href="{{ url_for('logout') }}">Log out</a>{% else %}<a href="{{ url_for('login') }}">Log in</a>{% endif %}
     </div>
   </aside>
+
+  <!-- Mobile header bar -->
+  <header class="mobile-header">
+    <button id="menuBtn" class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">☰</button>
+    <a class="logo mobile-logo" href="{{ url_for('home') if not g.user else url_for('dashboard') }}">🐾 PawLife</a>
+    <span class="pts mobile-pts">{{ g.user['points'] if g.user else '' }}</span>
+  </header>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
   <main class="content-area">
-    {% for m in get_flashed_messages() %}<p class="flash">{{ m }}</p>{% endfor %}
+    {% for m in get_flashed_messages() %}<div class="toast" role="alert">{{ m }}</div>{% endfor %}
     {% block body %}{% endblock %}
   </main>
 </div>
@@ -39,14 +51,38 @@
   const body = document.body;
   const btn = document.getElementById('themeToggle');
   const saved = localStorage.getItem('pawlife-theme');
-  if (saved === 'dark') {
-    body.classList.add('dark-mode');
-    if (btn) btn.textContent = '☀️';
-  }
+  if (saved === 'dark') { body.classList.add('dark-mode'); if (btn) btn.textContent = '☀️'; }
   btn && btn.addEventListener('click', () => {
     const isDark = body.classList.toggle('dark-mode');
     localStorage.setItem('pawlife-theme', isDark ? 'dark' : 'light');
     btn.textContent = isDark ? '☀️' : '🌙';
+  });
+
+  // Mobile sidebar toggle
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebar-overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const closeBtn = document.getElementById('sidebarClose');
+  function openSidebar() {
+    sidebar.classList.add('open');
+    overlay.classList.add('visible');
+    menuBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSidebar() {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('visible');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+  menuBtn && menuBtn.addEventListener('click', openSidebar);
+  closeBtn && closeBtn.addEventListener('click', closeSidebar);
+  overlay && overlay.addEventListener('click', closeSidebar);
+
+  // Auto-dismiss toasts
+  document.querySelectorAll('.toast').forEach(function(t) {
+    t.classList.add('toast-show');
+    setTimeout(function() { t.classList.remove('toast-show'); }, 4000);
   });
 </script>
 </body></html>

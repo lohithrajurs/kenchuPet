@@ -191,10 +191,70 @@
     c.addEventListener('click', function () { send(c.textContent); });
   });
 
+  // ---- Species-aware suggestion chips ----
+  // When a pet is selected, swap the visible chips for species-appropriate ones
+  var dogChips = [
+    'My dog has not eaten today. What should I observe?',
+    'What vaccinations does my puppy need?',
+    'My dog is shaking its head — ear infection?',
+    'How do I keep my dog calm during fireworks?',
+    'My dog is limping after playing in the park.',
+    'What human foods are toxic to dogs?'
+  ];
+  var catChips = [
+    'My cat is drinking a lot and losing weight.',
+    'My cat is straining to urinate — is this urgent?',
+    'My old cat yowls at night and seems confused.',
+    'My cat has stopped using the litter tray.',
+    'What are signs of kidney disease in cats?',
+    'What human foods are safe for cats?'
+  ];
+  var defaultChips = [
+    'My dog has not eaten today. What should I observe?',
+    'What vaccinations are recommended for a puppy?',
+    'My cat is drinking a lot. Could it be kidney disease?',
+    'My dog is shaking its head — ear infection?',
+    'What foods are toxic to pets?',
+    'How do I keep my dog calm during fireworks?'
+  ];
+
+  function refreshChips(chipTexts) {
+    suggestions.textContent = '';
+    chipTexts.forEach(function (q) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip';
+      btn.textContent = q;
+      btn.addEventListener('click', function () { send(q); });
+      suggestions.appendChild(btn);
+    });
+  }
+
+  document.getElementById('pet').addEventListener('change', function () {
+    var opt = this.selectedOptions[0];
+    var t = opt && opt.dataset.type;
+    if (t === 'dog') refreshChips(dogChips);
+    else if (t === 'cat') refreshChips(catChips);
+    else refreshChips(defaultChips);
+  });
+
   let initial = [];
   try { initial = JSON.parse(document.getElementById('initial-messages').textContent) || []; } catch (e) {}
   if (initial.length) {
     suggestions.hidden = true;
     initial.forEach(function (m) { addMessage(m.role, m.content); });
   } else { greet(); }
+
+  // ---- Prefill from ?prefill= (e.g. from image screening "Ask AI about this") ----
+  var prefill = chat.dataset.prefill || '';
+  if (prefill) {
+    // Small delay so greeting finishes rendering
+    setTimeout(function () {
+      input.value = prefill;
+      input.focus();
+      updateCounter();
+      // Auto-send after a short pause so user sees what will be asked
+      setTimeout(function () { send(prefill); input.value = ''; }, 400);
+    }, 100);
+  }
 })();

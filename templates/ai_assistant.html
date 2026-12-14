@@ -19,7 +19,8 @@
   <section class="card chat-card" id="chat" aria-label="Pet-care chat"
            data-conversation-id="{{ conversation_id or '' }}"
            data-max="{{ max_chars }}"
-           data-pet="{{ request.args.get('pet','') }}">
+           data-pet="{{ request.args.get('pet','') }}"
+           data-prefill="{{ prefill|e }}">
     <div id="log" class="chat-log" role="log" aria-live="polite" aria-label="Conversation"></div>
     <div id="suggestions" class="chips" aria-label="Suggested questions">
       <button type="button" class="chip">My dog has not eaten today. What should I observe?</button>
