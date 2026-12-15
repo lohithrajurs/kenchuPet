@@ -87,8 +87,16 @@ def _expand(terms):
     return out
 
 
+# Species words carry no keyword-content signal — exclude them from the
+# tokenised bonus so we don't inflate ALL dog/cat entries equally.
+_SPECIES_TOKS = {"cat", "dog", "kitten", "puppy", "pup", "kitti", "pet", "both"}
+
+
 def score_items(query, species=None):
     q_terms = _expand(_tokens(query))
+    # Content tokens: exclude species words so "new cat" keyword doesn't fire
+    # for every cat entry when the query just happens to mention "cat".
+    q_content_toks = {t for t in q_terms if t not in _SPECIES_TOKS}
     q_low = query.lower()
     results = []
     for it, doc in zip(ITEMS, _DOCS):
@@ -100,7 +108,15 @@ def score_items(query, species=None):
             tf = doc.get(t, 0)
             if tf:
                 s += _idf(t) * tf * (_K1 + 1) / (tf + _K1 * (1 - _B + _B * dl / _AVG))
+        # Raw substring bonus (exact keyword form in query text)
         s += sum(4.0 for k in it["keywords"] if k in q_low)
+        # Tokenised bonus — catches synonym variants like "feed"→"feeding", "food"→"feeding".
+        # Uses content tokens only (species words excluded) so "new cat" doesn't fire for
+        # every cat-entry when the query contains "cat".
+        # Only fires when the raw substring check did NOT already match (no double-counting).
+        if q_content_toks:
+            s += sum(2.5 for k in it["keywords"]
+                     if k not in q_low and any(t in q_content_toks for t in _tokens(k)))
         if species and it["species"] == species:
             s += 0.5
         results.append((s, it))

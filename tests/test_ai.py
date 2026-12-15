@@ -75,6 +75,10 @@ def test_output_filter_blocks_dose():
     ("my dog is limping", "dog", "dog-013"),
     ("my cat is hiding", "cat", "cat-008"),
     ("blood donation", None, "both-032"),
+    # Regression: synonym variants ("feed"/"food" → "feeding") must score correctly
+    ("what should I feed my dog", "dog", "dog-004"),
+    ("dog food", "dog", "dog-004"),
+    ("how to feed a dog", "dog", "dog-004"),
 ])
 def test_retrieval_top_hit(query, species, expected_id_prefix):
     results = knowledge.search(query, species, min_score=5.0)
