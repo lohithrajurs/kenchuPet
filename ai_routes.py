@@ -111,8 +111,9 @@ def init_ai(app, db_path, get_db):
         from ai.knowledge import ITEMS as _KB_ITEMS
         return render_template("ai_assistant.html", pets=my_pets(), conversation_id=conv["id"] if conv else None,
                                messages=msgs, max_chars=config.CHAT_MAX_CHARS,
-                               llm_ready=chat_service.llm_configured(), prefill=prefill,
-                               kb_size=len(_KB_ITEMS))
+                               llm_ready=chat_service.llm_configured(),
+                               local_llm_ready=chat_service.local_llm_available(),
+                               prefill=prefill, kb_size=len(_KB_ITEMS))
 
     @bp.get("/ai/image-screening")
     @page

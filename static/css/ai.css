@@ -1,4 +1,21 @@
 /* AI assistant + image screening. Built on the existing PawLife tokens in style.css. */
+
+/* ---- AI mode status badges ---- */
+.model-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;border:1.5px solid;white-space:nowrap}
+.model-badge--local{background:#e9f7f0;border-color:#4caf50;color:#1a6e2e}
+.model-badge--hosted{background:#e8f4ff;border-color:#2196f3;color:#0d47a1}
+.dark-mode .model-badge--local{background:#1a3d24;border-color:#4caf50;color:#a8e6b8}
+.dark-mode .model-badge--hosted{background:#0d2a4a;border-color:#2196f3;color:#90caf9}
+
+/* ---- LLM source indicator on assistant replies ---- */
+.source-badge{display:inline-block;margin-bottom:7px;padding:2px 9px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;border:1px solid}
+.source-badge--local{background:#e9f7f0;border-color:#4caf50;color:#1a6e2e}
+.source-badge--finetuned{background:#f3e9ff;border-color:#9c27b0;color:#4a1272}
+.source-badge--faq{background:var(--panel-soft);border-color:var(--line);color:var(--muted)}
+.source-badge--hosted{background:#e8f4ff;border-color:#2196f3;color:#0d47a1}
+.dark-mode .source-badge--local{background:#1a3d24;border-color:#4caf50;color:#a8e6b8}
+.dark-mode .source-badge--finetuned{background:#2d1545;border-color:#9c27b0;color:#ce93d8}
+.dark-mode .source-badge--faq{background:var(--panel-soft);border-color:var(--line);color:var(--muted)}
 .ai-page{max-width:860px;margin:0 auto}
 .ai-page textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid #cfe0ef;border-radius:12px;font:inherit;background:var(--panel);color:var(--ink);resize:vertical;min-height:44px}
 .ai-page textarea:focus-visible,.ai-page button:focus-visible,.ai-page a:focus-visible,.ai-page input:focus-visible,.ai-page select:focus-visible{outline:3px solid rgba(30,139,159,.55);outline-offset:2px}

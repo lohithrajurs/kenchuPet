@@ -36,6 +36,11 @@ CHAT_MAX_CHARS = _int("CHAT_MAX_CHARS", 1000)
 CHAT_HISTORY_TURNS = _int("CHAT_HISTORY_TURNS", 6)
 CHAT_RATE_PER_MIN = _int("CHAT_RATE_PER_MIN", 15)
 
+# --- Local LLM (Flan-T5-small, runs fully on CPU, no API key needed) --------
+# Run  training/setup_llm.bat  once to download the ~300 MB model.
+# Optionally run  training/finetune_local_llm.py  to fine-tune on pet-care data.
+LOCAL_LLM_ENABLED = os.environ.get("LOCAL_LLM_ENABLED", "1") == "1"
+
 # --- Image screening ---------------------------------------------------------
 IMAGE_INFERENCE_URL = os.environ.get("IMAGE_INFERENCE_URL", "")
 IMAGE_INFERENCE_KEY = os.environ.get("IMAGE_INFERENCE_KEY", "")

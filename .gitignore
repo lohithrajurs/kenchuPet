@@ -44,3 +44,15 @@ htmlcov/
 
 # Temporary scratch folders (not part of the project)
 pawlife_test_images/
+
+# Local LLM / training artefacts (large; run setup_llm.bat to create locally)
+plvenv/
+training/train_venv/
+training/training/
+training/data/
+inference_service/model/
+ai/_lsa_cache.npz
+ai/_lsa_cache.pkl
+
+# Windows shell redirect artefacts
+nul

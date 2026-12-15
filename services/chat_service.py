@@ -1,10 +1,12 @@
 """Pet-care chat.
 
-Offline mode (default, no network required):
-  safety rules -> intent handler -> BM25 retrieval -> triage -> personalised reply
-
-Online mode (optional, set LLM_API_KEY + LLM_MODEL in .env):
-  same safety rules -> hosted LLM with FAQ context -> falls back to offline on error
+Modes (in order of priority):
+  1. Safety rules  — always run first regardless of mode.
+  2. Local LLM     — if models/pet_llm[_finetuned]/ exists (run training/setup_llm.bat once).
+                     KB context is retrieved and fed to Flan-T5 for grounded, natural answers.
+                     For questions outside the KB, the model answers from general knowledge.
+  3. Hosted LLM    — optional, set LLM_API_KEY + LLM_MODEL in .env.
+  4. Offline FAQ   — pure BM25/LSA retrieval fallback, always works without dependencies.
 """
 import re, logging
 import config
@@ -31,6 +33,15 @@ def clean_message(raw):
 
 def llm_configured():
     return bool(config.LLM_API_KEY and config.LLM_MODEL)
+
+
+def local_llm_available():
+    """True if a local Flan-T5 model is installed (not necessarily loaded)."""
+    try:
+        from services import local_llm
+        return local_llm.available()
+    except Exception:
+        return False
 
 
 # ---- hosted LLM (optional) ------------------------------------------------
@@ -249,7 +260,49 @@ def answer(message, history=None, pet=None):
     if safety.is_medication_request(message):
         return {**base, "reply": safety.MEDICATION_REPLY, "urgency": "routine", "source": "safety_rule"}
 
-    # Optional hosted LLM path.
+    # ---- Local LLM path (Flan-T5, runs on CPU, no API key needed) --------
+    # Activated automatically when models/pet_llm[_finetuned]/ exists.
+    # Run  training/setup_llm.bat  once to download the ~300 MB model.
+    try:
+        from services import local_llm as _llm  # noqa: lazy import
+        if _llm.available():
+            species = knowledge.detect_species(message, pet["pet_type"] if pet else None)
+            notes = knowledge.search(message, species)
+
+            # Build context for RAG: concatenate the top KB answers
+            context = None
+            if notes:
+                context = "\n\n".join(n["answer"] for n in notes[:2])
+
+            # For intent replies (greetings, nav) skip the LLM.
+            # We detect this by running the offline intent check first.
+            reply_intent, urgency_intent, source_intent, _, _ = _offline_answer(message, history, pet)
+            if source_intent == "intent":
+                topic = ""
+                sp = knowledge.detect_species(message, pet["pet_type"] if pet else None)
+                fu = knowledge.related_questions(notes, sp, n=3) if notes else []
+                return {**base, "reply": reply_intent, "urgency": urgency_intent,
+                        "source": "intent", "follow_up": fu, "topic": topic}
+
+            # Use LLM for the actual answer
+            llm_reply = _llm.generate(message, context=context, pet=pet)
+
+            if llm_reply and not safety.output_is_unsafe(llm_reply):
+                urgency = "routine"
+                # Reuse urgency detection from the KB triage if we have notes
+                if notes:
+                    _, urgency = _triage(notes, message, pet)
+                topic = notes[0].get("topic", "") if notes else ""
+                sp = knowledge.detect_species(message, pet["pet_type"] if pet else None)
+                follow_up = knowledge.related_questions(notes, sp, n=3) if notes else []
+                llm_source = "local_llm_finetuned" if _llm._model_dir() == _llm._FT_DIR else "local_llm"
+                return {**base, "reply": llm_reply[:2500], "urgency": urgency,
+                        "source": llm_source, "follow_up": follow_up, "topic": topic}
+            # LLM returned nothing useful — fall through to FAQ
+    except Exception as exc:
+        log.debug("Local LLM path skipped: %s", exc)
+
+    # ---- Hosted LLM path (optional, needs LLM_API_KEY in .env) -----------
     if llm_configured():
         species = knowledge.detect_species(message, pet["pet_type"] if pet else None)
         notes = knowledge.search(message, species)
@@ -267,11 +320,11 @@ def answer(message, history=None, pet=None):
             return {**base, "reply": text[:2500], "urgency": "routine",
                     "source": "model", "follow_up": follow_up, "topic": topic}
         except Exception as exc:
-            log.warning("LLM call failed: %s", type(exc).__name__)
-            # fall through to offline engine
+            log.warning("Hosted LLM call failed: %s", type(exc).__name__)
+            # fall through to offline FAQ engine
 
+    # ---- Offline FAQ fallback (always works, no extra dependencies) -------
     reply, urgency, source, notes, topic = _offline_answer(message, history, pet)
-    # Build follow-up suggestions from the retrieved notes
     follow_up: list[str] = []
     if source == "faq" and notes:
         sp = knowledge.detect_species(message, pet["pet_type"] if pet else None)

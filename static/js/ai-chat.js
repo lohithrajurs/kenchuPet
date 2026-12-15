@@ -144,8 +144,22 @@
       emergency.hidden = !isEmergency;
       const el = addMessage('assistant', data.reply, { emergency: isEmergency });
 
-      // Topic source badge — shows which knowledge base entry matched
-      if (data.topic) {
+      // Source badge — shows AI mode (Local AI / Fine-tuned / FAQ / Hosted AI)
+      var sourceCfg = {
+        'local_llm_finetuned': { cls: 'source-badge--finetuned', label: '✦ Fine-tuned AI' },
+        'local_llm':           { cls: 'source-badge--local',     label: '🧠 Local AI' },
+        'model':               { cls: 'source-badge--hosted',    label: '☁ Hosted AI' },
+        'faq':                 { cls: 'source-badge--faq',       label: '📖 FAQ' },
+      };
+      var sc = sourceCfg[data.source];
+      if (sc) {
+        var srcBadge = document.createElement('span');
+        srcBadge.className = 'source-badge ' + sc.cls;
+        srcBadge.textContent = sc.label;
+        el.insertBefore(srcBadge, el.firstChild);
+      }
+      // Topic badge (KB matched topic)
+      if (data.topic && data.source === 'faq') {
         const topicBadge = document.createElement('span');
         topicBadge.className = 'topic-badge';
         topicBadge.textContent = data.topic;
