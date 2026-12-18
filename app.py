@@ -12,6 +12,8 @@ FELINE_BLOOD_TYPES = ["A", "B", "AB", "Unknown"]
 VETS = ["Dr. Meera Rao (General)", "Dr. Karan Shah (Surgery)", "Dr. Anita Das (Nutrition)"]
 SLOTS = ["10:00", "11:00", "16:00", "17:00"]
 SYMPTOMS = ["Limping", "Not eating", "Vomiting", "Skin itching", "Pre-donation check", "Other"]
+PET_CARERS = ["Puneeth", "Lohith", "Ajay"]
+PET_CARE_SERVICES = ["Dog washing", "Dog training", "Dog walk care"]
 POINTS_PER_DONATION = 50
 
 SCHEMA = """
@@ -21,7 +23,7 @@ CREATE TABLE IF NOT EXISTS dogs(id INTEGER PRIMARY KEY, user_id INTEGER, pet_typ
 CREATE TABLE IF NOT EXISTS requests(id INTEGER PRIMARY KEY, user_id INTEGER, blood TEXT, urgency TEXT, city TEXT, clinic TEXT,
   note TEXT, status TEXT DEFAULT 'open', created TEXT, pet_type TEXT DEFAULT 'Dog');
 CREATE TABLE IF NOT EXISTS responses(id INTEGER PRIMARY KEY, request_id INTEGER, dog_id INTEGER, status TEXT DEFAULT 'offered');
-CREATE TABLE IF NOT EXISTS appointments(id INTEGER PRIMARY KEY, user_id INTEGER, dog_id INTEGER, vet TEXT, day TEXT, slot TEXT, symptoms TEXT);
+CREATE TABLE IF NOT EXISTS appointments(id INTEGER PRIMARY KEY, user_id INTEGER, dog_id INTEGER, vet TEXT, day TEXT, slot TEXT, symptoms TEXT, appointment_type TEXT DEFAULT 'vet');
 CREATE TABLE IF NOT EXISTS products(id INTEGER PRIMARY KEY, name TEXT, category TEXT, price INTEGER, info TEXT, rx INTEGER DEFAULT 0, image TEXT);
 CREATE TABLE IF NOT EXISTS orders(id INTEGER PRIMARY KEY, user_id INTEGER, total INTEGER, discount INTEGER, address TEXT, city TEXT, payment_method TEXT DEFAULT 'Cash on Delivery', status TEXT DEFAULT 'pending', created TEXT);
 """
@@ -80,6 +82,10 @@ def init_db():
             con.execute(f"ALTER TABLE orders ADD COLUMN {col} TEXT")
         except sqlite3.OperationalError:
             pass
+    try:
+        con.execute("ALTER TABLE appointments ADD COLUMN appointment_type TEXT DEFAULT 'vet'")
+    except sqlite3.OperationalError:
+        pass
     con.executescript(SCHEMA)
     existing = {row[0] for row in con.execute("SELECT name FROM products").fetchall()}
     for product in SEED:
@@ -319,11 +325,26 @@ def consult():
     mydogs = db().execute("SELECT * FROM dogs WHERE user_id=?", (g.user["id"],)).fetchall()
     if request.method == "POST":
         f = request.form
-        db().execute("INSERT INTO appointments(user_id,dog_id,vet,day,slot,symptoms) VALUES(?,?,?,?,?,?)",
-                     (g.user["id"], f["dog_id"], f["vet"], f["day"], f["slot"], ", ".join(f.getlist("symptoms"))))
-        db().commit(); flash("Consultation booked."); return redirect(url_for("consult"))
-    appts = db().execute("SELECT appointments.*, dogs.name dog FROM appointments JOIN dogs ON dogs.id=dog_id WHERE appointments.user_id=? ORDER BY day DESC", (g.user["id"],)).fetchall()
-    return render_template("consult.html", dogs=mydogs, vets=VETS, slots=SLOTS, symptoms=SYMPTOMS, appts=appts, today=dt.date.today().isoformat())
+        appt_type = f.get("appointment_type", "vet")
+        if appt_type == "carer":
+            provider = f.get("carer", PET_CARERS[0])
+            notes = ", ".join(f.getlist("services"))
+        else:
+            provider = f.get("vet", VETS[0])
+            notes = ", ".join(f.getlist("symptoms"))
+        db().execute(
+            "INSERT INTO appointments(user_id,dog_id,vet,day,slot,symptoms,appointment_type) VALUES(?,?,?,?,?,?,?)",
+            (g.user["id"], f["dog_id"], provider, f["day"], f["slot"], notes, appt_type))
+        db().commit()
+        label = "Pet carer booking" if appt_type == "carer" else "Consultation"
+        flash(f"{label} booked.")
+        return redirect(url_for("consult"))
+    appts = db().execute(
+        "SELECT appointments.*, dogs.name dog FROM appointments JOIN dogs ON dogs.id=dog_id "
+        "WHERE appointments.user_id=? ORDER BY day DESC", (g.user["id"],)).fetchall()
+    return render_template("consult.html", dogs=mydogs, vets=VETS, slots=SLOTS, symptoms=SYMPTOMS,
+                           carers=PET_CARERS, services=PET_CARE_SERVICES,
+                           appts=appts, today=dt.date.today().isoformat())
 
 @app.route("/shop")
 def shop():

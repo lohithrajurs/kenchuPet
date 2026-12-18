@@ -1,32 +1,100 @@
 {% extends "base.html" %}{% block body %}
 <section class="page-header">
   <div>
-    <span class="eyebrow">Vet support</span>
-    <h1>Book a quick check-in</h1>
+    <span class="eyebrow">Appointments</span>
+    <h1>Book an appointment</h1>
   </div>
 </section>
 <div class="consult-layout">
   {% if not dogs %}
     <p>Add a pet first on <a href="{{ url_for('dogs') }}">My pets</a>.</p>
   {% else %}
-    <form method="post" class="card narrow consult-form">
-      <label>Pet<select name="dog_id">{% for d in dogs %}<option value="{{ d['id'] }}">{{ d['name'] }}</option>{% endfor %}</select></label>
-      <label>Vet<select name="vet">{% for v in vets %}<option>{{ v }}</option>{% endfor %}</select></label>
-      <label>Day<input type="date" name="day" min="{{ today }}" value="{{ today }}" required></label>
-      <label>Time<select name="slot">{% for s in slots %}<option>{{ s }}</option>{% endfor %}</select></label>
-      <fieldset><legend>What is your pet facing?</legend>{% for s in symptoms %}<label class="check"><input type="checkbox" name="symptoms" value="{{ s }}"> {{ s }}</label>{% endfor %}</fieldset>
-      <button class="btn">Book consultation</button>
-      <p class="muted">Online advice cannot replace an in-person exam. In an emergency, go to a clinic now.</p>
-    </form>
+  <form method="post" class="card narrow consult-form" id="consult-form">
+
+    <!-- ── Appointment type selector ── -->
+    <label style="margin-bottom:4px;">Appointment type
+      <select name="appointment_type" id="appt-type">
+        <option value="vet">🩺 Doctor / Vet</option>
+        <option value="carer">🐾 Pet Carer</option>
+      </select>
+    </label>
+
+    <!-- ── Shared: pet + date + time ── -->
+    <label>Pet
+      <select name="dog_id">{% for d in dogs %}<option value="{{ d['id'] }}">{{ d['name'] }}</option>{% endfor %}</select>
+    </label>
+    <label>Day<input type="date" name="day" min="{{ today }}" value="{{ today }}" required></label>
+    <label>Time<select name="slot">{% for s in slots %}<option>{{ s }}</option>{% endfor %}</select></label>
+
+    <!-- ── Doctor section ── -->
+    <div id="section-vet">
+      <label>Vet / Doctor
+        <select name="vet">{% for v in vets %}<option>{{ v }}</option>{% endfor %}</select>
+      </label>
+      <fieldset>
+        <legend>What is your pet facing?</legend>
+        {% for s in symptoms %}<label class="check"><input type="checkbox" name="symptoms" value="{{ s }}"> {{ s }}</label>{% endfor %}
+      </fieldset>
+    </div>
+
+    <!-- ── Pet Carer section ── -->
+    <div id="section-carer" hidden>
+      <label>Pet carer
+        <select name="carer">{% for c in carers %}<option>{{ c }}</option>{% endfor %}</select>
+      </label>
+      <fieldset>
+        <legend>Service needed</legend>
+        {% for svc in services %}<label class="check"><input type="checkbox" name="services" value="{{ svc }}"> {{ svc }}</label>{% endfor %}
+      </fieldset>
+    </div>
+
+    <button class="btn" id="book-btn">Book appointment</button>
+    <p class="muted">Online advice cannot replace an in-person exam. In an emergency, go to a clinic now.</p>
+  </form>
   {% endif %}
+
   <div class="card consult-visual" style="background-image:url('https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=1000&q=80');">
     <div class="visual-overlay">
       <span class="tag green">Live support</span>
       <h3>Friendly care, right when you need it.</h3>
-      <p>Fast, reassuring advice from licensed vets for the pets you love.</p>
+      <p>Fast, reassuring advice from licensed vets and trusted pet carers for the pets you love.</p>
     </div>
   </div>
 </div>
+
 <h2>Your appointments</h2>
-{% for a in appts %}<div class="card appointment-card"><div class="appointment-meta"><span class="tag green">Booked</span><strong>{{ a['day'] }} at {{ a['slot'] }}</strong></div><p><b>{{ a['vet'] }}</b> for <b>{{ a['dog'] }}</b></p><span class="muted">{{ a['symptoms'] }}</span></div>
-{% else %}<p class="muted">No appointments yet.</p>{% endfor %}{% endblock %}
+{% for a in appts %}
+<div class="card appointment-card">
+  <div class="appointment-meta">
+    {% if a['appointment_type'] == 'carer' %}
+      <span class="tag" style="background:#e8f4ff;color:#0d47a1;border:1px solid #90caf9;">🐾 Pet Carer</span>
+    {% else %}
+      <span class="tag green">🩺 Doctor</span>
+    {% endif %}
+    <strong>{{ a['day'] }} at {{ a['slot'] }}</strong>
+  </div>
+  <p><b>{{ a['vet'] }}</b> for <b>{{ a['dog'] }}</b></p>
+  <span class="muted">{{ a['symptoms'] }}</span>
+</div>
+{% else %}<p class="muted">No appointments yet.</p>
+{% endfor %}
+
+<script>
+(function () {
+  var typeSelect = document.getElementById('appt-type');
+  var secVet    = document.getElementById('section-vet');
+  var secCarer  = document.getElementById('section-carer');
+  var bookBtn   = document.getElementById('book-btn');
+
+  function toggle() {
+    var isCarer = typeSelect.value === 'carer';
+    secVet.hidden   = isCarer;
+    secCarer.hidden = !isCarer;
+    bookBtn.textContent = isCarer ? 'Book pet carer' : 'Book consultation';
+  }
+
+  typeSelect.addEventListener('change', toggle);
+  toggle(); // set correct state on load
+})();
+</script>
+{% endblock %}
