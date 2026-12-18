@@ -100,9 +100,15 @@
       <div class="composer-row">
         <label for="msg" class="visually-hidden">Your question</label>
         <textarea id="msg" rows="2" maxlength="{{ max_chars }}" placeholder="Ask a pet-care question (e.g. my dog is limping after playing)"></textarea>
-        <button type="button" id="send" class="btn">Send</button>
+        <div class="composer-actions">
+          <button type="button" id="mic" class="mic-btn" title="Speak your question" aria-label="Start voice input" hidden>🎤</button>
+          <button type="button" id="send" class="btn">Send</button>
+        </div>
       </div>
-      <span class="counter" id="counter" aria-hidden="true"></span>
+      <div class="composer-footer">
+        <span class="counter" id="counter" aria-hidden="true"></span>
+        <span class="mic-status" id="mic-status" aria-live="polite"></span>
+      </div>
     </div>
   </section>
 

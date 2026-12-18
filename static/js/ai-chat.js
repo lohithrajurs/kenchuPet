@@ -332,4 +332,60 @@
       setTimeout(function () { send(prefill); input.value = ''; }, 400);
     }, 100);
   }
+
+  // ---- Voice input (Web Speech API — Chrome/Edge/Safari; hidden in Firefox) ----
+  (function () {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return; // not supported → mic button stays hidden
+
+    var micBtn    = document.getElementById('mic');
+    var micStatus = document.getElementById('mic-status');
+    if (!micBtn) return;
+    micBtn.hidden = false; // reveal only when API is available
+
+    var recog = new SR();
+    recog.lang            = 'en-US';
+    recog.interimResults  = true;  // show live transcript while speaking
+    recog.maxAlternatives = 1;
+    recog.continuous      = false; // auto-stop after a natural pause
+
+    var listening = false;
+
+    function setListening(v) {
+      listening = v;
+      micBtn.classList.toggle('mic-btn--listening', v);
+      micBtn.setAttribute('aria-label', v ? 'Listening \u2014 click to stop' : 'Start voice input');
+      micBtn.title = v ? 'Listening \u2014 click to stop' : 'Speak your question';
+      if (micStatus) micStatus.textContent = v ? 'Listening\u2026' : '';
+    }
+
+    recog.onstart = function () { setListening(true); };
+
+    recog.onresult = function (e) {
+      var t = '';
+      for (var i = e.resultIndex; i < e.results.length; i++) {
+        t += e.results[i][0].transcript;
+      }
+      input.value = t;
+      updateCounter();
+    };
+
+    recog.onend = function () {
+      setListening(false);
+      if (input.value.trim()) send(input.value); // auto-send transcript
+    };
+
+    recog.onerror = function (e) {
+      setListening(false);
+      if (e.error === 'not-allowed') {
+        showError('Microphone permission denied. Please allow microphone access in your browser settings.');
+      } else if (e.error !== 'aborted') {
+        showError('Voice input error: ' + e.error + '. Please try typing instead.');
+      }
+    };
+
+    micBtn.addEventListener('click', function () {
+      if (listening) { recog.abort(); } else { input.value = ''; recog.start(); }
+    });
+  })();
 })();
